@@ -1,9 +1,6 @@
 name: Cloud Run (GitHub-hosted)
 
 on:
-  schedule:
-    # 每 3 小时运行一次（UTC；北京时间 08:23 / 11:23 / 14:23 / 17:23 / 20:23 / 23:23 / 02:23 / 05:23）
-    - cron: "23 */3 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -24,7 +21,7 @@ on:
           - "2"
           - "3"
       refresh_session:
-        description: "忽略 Actions Cache 中的旧会话，改用 Secret DF_SESSION_B64 重新播种（更新密钥后勾选）"
+        description: "忽略 Actions Cache 中的旧会话，改用 Secret DF_SESSION_B64_ALT 重新播种（更新密钥后勾选）"
         type: boolean
         default: false
       runner:
@@ -106,14 +103,14 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: cloud-cache/session.b64
-          key: df-cloud-session-${{ github.run_id }}-${{ github.run_attempt }}
+          key: df-cloud-session-alt-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            df-cloud-session-
+            df-cloud-session-alt-
 
       - name: Prepare cloud session and output directories
         shell: pwsh
         env:
-          DF_SESSION_B64: ${{ secrets.DF_SESSION_B64 }}
+          DF_SESSION_B64: ${{ secrets.DF_SESSION_B64_ALT }}
           DF_INPUT_REFRESH_SESSION: ${{ inputs.refresh_session || 'false' }}
         run: |
           New-Item -ItemType Directory -Force -Path "cloud-cache", "cloud-cache/state", "cloud-out" | Out-Null
@@ -194,7 +191,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: cloud-cache/session.b64
-          key: df-cloud-session-${{ github.run_id }}-${{ github.run_attempt }}
+          key: df-cloud-session-alt-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Save cloud state cache
         if: ${{ always() && hashFiles('cloud-cache/state/**') != '' }}
