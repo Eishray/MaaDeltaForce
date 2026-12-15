@@ -91,6 +91,19 @@
         "key": 9,
         "post_delay": 1200
     },
+    "HubPressTabToLobby": {
+        "recognition": "OCR",
+        "expected": "开始游戏",
+        "roi": [
+            560,
+            638,
+            170,
+            45
+        ],
+        "action": "ClickKey",
+        "key": 9,
+        "post_delay": 1600
+    },
     "CtrlWNoticeText": {
         "recognition": "OCR",
         "expected": "窗口模式下|全屏模式下进行游戏",
