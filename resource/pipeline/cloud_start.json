@@ -10,6 +10,7 @@
             "[JumpBack]CloudDisconnectDismiss",
             "[JumpBack]CtrlWNoticeDismiss",
             "[JumpBack]PopupDismissObservationNotice",
+            "[JumpBack]ReadyRoomPressTab",
             "[JumpBack]PopupDismissEventContinue",
             "[JumpBack]ModeSelectConfirmEnterHazard",
             "[JumpBack]ModeSelectEnterHazard",

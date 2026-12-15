@@ -9,6 +9,7 @@
             "[JumpBack]CtrlWNoticeDismiss",
             "[JumpBack]PopupDismissEscMenu",
             "[JumpBack]PopupDismissObservationNotice",
+            "[JumpBack]ReadyRoomPressTab",
             "[JumpBack]PopupDismissEventContinue",
             "[JumpBack]ModeSelectConfirmEnterHazard",
             "[JumpBack]ModeSelectEnterHazard",
