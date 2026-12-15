@@ -21,6 +21,7 @@
             "[JumpBack]GamePreloadingWait",
             "[JumpBack]BlackSiteClickUpgradeCraftTab",
             "[JumpBack]BlackSiteClickTopTab",
+            "[JumpBack]BlackSiteClickTopTabFallback",
             "[JumpBack]CloudDismissExitSummaryClickClose",
             "[JumpBack]CloudDismissExitSummaryModal",
             "[JumpBack]CloudStartClickLaunch",
@@ -51,6 +52,24 @@
         ],
         "action": "Click",
         "post_delay": 1000
+    },
+    "BlackSiteClickTopTabFallback": {
+        "recognition": "OCR",
+        "expected": "交易行",
+        "roi": [
+            390,
+            10,
+            150,
+            60
+        ],
+        "action": "Click",
+        "target": [
+            534,
+            18,
+            38,
+            38
+        ],
+        "post_delay": 1500
     },
     "BlackSiteClickUpgradeCraftTab": {
         "recognition": "OCR",
