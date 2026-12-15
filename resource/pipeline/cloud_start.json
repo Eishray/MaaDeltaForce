@@ -9,11 +9,13 @@
             "CloudGameLobbyReady",
             "[JumpBack]PopupDismissObservationNotice",
             "[JumpBack]ReadyRoomPressTab",
+            "[JumpBack]ReadyRoomPressTabHint",
             "[JumpBack]PopupDismissEventContinue",
             "[JumpBack]ModeSelectConfirmEnterHazard",
             "[JumpBack]ModeSelectEnterHazard",
             "[JumpBack]ModeSelectFocusHazardCard",
             "[JumpBack]ModeSelectSwitchToPermanentTab",
+            "[JumpBack]CloudConfirmKickOtherDevice",
             "[JumpBack]LauncherClickLaunch",
             "[JumpBack]CloudDismissExitSummaryClickClose",
             "[JumpBack]CloudDismissExitSummaryModal",
@@ -34,6 +36,18 @@
             75
         ],
         "action": "DoNothing",
+        "post_delay": 3000
+    },
+    "CloudConfirmKickOtherDevice": {
+        "recognition": "OCR",
+        "expected": "继续启动",
+        "roi": [
+            360,
+            300,
+            560,
+            180
+        ],
+        "action": "Click",
         "post_delay": 3000
     },
     "LauncherSidebarAnchor": {

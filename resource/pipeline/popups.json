@@ -91,6 +91,19 @@
         "key": 9,
         "post_delay": 1200
     },
+    "ReadyRoomPressTabHint": {
+        "recognition": "OCR",
+        "expected": "进入特勤处",
+        "roi": [
+            60,
+            670,
+            270,
+            50
+        ],
+        "action": "ClickKey",
+        "key": 9,
+        "post_delay": 1600
+    },
     "PopupDismissEscMenu": {
         "recognition": "OCR",
         "expected": "退出游戏",
