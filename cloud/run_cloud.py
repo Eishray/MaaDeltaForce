@@ -322,13 +322,14 @@ class LiveScreenshotSampler(threading.Thread):
         self.step_index = int(step_index)
         self.interval = max(3.0, float(interval))
         self.max_frames = max(1, int(max_frames))
-        self._stop = threading.Event()
+        self.count = 0
+        self._stop_event = threading.Event()
 
     def stop(self) -> None:
-        self._stop.set()
+        self._stop_event.set()
 
     def run(self) -> None:
-        while not self._stop.is_set() and self.count < self.max_frames:
+        while not self._stop_event.is_set() and self.count < self.max_frames:
             cdp = None
             try:
                 cdp = connect_page("127.0.0.1", self.port, timeout=8.0, attempts=1)
@@ -347,9 +348,7 @@ class LiveScreenshotSampler(threading.Thread):
                         cdp.close()
                     except Exception:
                         pass
-            self._stop.wait(self.interval)
-
-    count = 0
+            self._stop_event.wait(self.interval)
 
 
 def run_task_step(
