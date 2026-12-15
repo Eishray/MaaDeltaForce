@@ -55,7 +55,7 @@ python -m venv .venv
 
 脚本会：
 
-1. 打开独立调试外壳（标题 `DeltaForce CloudShell [DEV]`，独立 WebView2 profile，不会与桌面 GUI 的 prod/dev 缓存冲突）；
+1. 打开独立调试外壳并自动置于前台（标题 `DeltaForce CloudShell [DEV]`，独立 WebView2 profile，不会与桌面 GUI 的 prod/dev 缓存冲突；这是独立桌面窗口，不在浏览器标签页中）；
 2. 等待你扫码登录 START 云游戏；
 3. 检测到页面出现「启动游戏 / 继续游戏」等入口后，自动导出 **`cloud-session.b64`**，并关闭外壳。
 

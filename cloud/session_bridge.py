@@ -701,6 +701,69 @@ def launch_cloud_shell(
     )
 
 
+def focus_shell_window(title: str = DEV_SHELL_TITLE, timeout: float = 15.0) -> bool:
+    """把云游戏外壳窗口恢复并置于前台（扫码登录时避免窗口藏在 IDE/浏览器后面）。"""
+    if os.name != "nt":
+        return False
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        user32 = ctypes.windll.user32
+        user32.FindWindowW.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR]
+        user32.FindWindowW.restype = wintypes.HWND
+        user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
+        user32.ShowWindow.restype = wintypes.BOOL
+        user32.IsWindowVisible.argtypes = [wintypes.HWND]
+        user32.IsWindowVisible.restype = wintypes.BOOL
+        user32.BringWindowToTop.argtypes = [wintypes.HWND]
+        user32.BringWindowToTop.restype = wintypes.BOOL
+        user32.SetForegroundWindow.argtypes = [wintypes.HWND]
+        user32.SetForegroundWindow.restype = wintypes.BOOL
+        user32.SetWindowPos.argtypes = [
+            wintypes.HWND,
+            wintypes.HWND,
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_uint,
+        ]
+        user32.SetWindowPos.restype = wintypes.BOOL
+        user32.FlashWindow.argtypes = [wintypes.HWND, wintypes.BOOL]
+        user32.FlashWindow.restype = wintypes.BOOL
+        user32.keybd_event.argtypes = [wintypes.BYTE, wintypes.BYTE, wintypes.DWORD, ctypes.c_size_t]
+
+        deadline = time.monotonic() + float(timeout)
+        hwnd = 0
+        while time.monotonic() < deadline:
+            hwnd = int(user32.FindWindowW("MaaEnd.CloudShell", title) or 0)
+            if hwnd:
+                break
+            time.sleep(0.25)
+        if not hwnd:
+            return False
+        SW_RESTORE = 9
+        SWP_NOSIZE = 0x0001
+        SWP_NOMOVE = 0x0002
+        HWND_TOPMOST = -1
+        HWND_NOTOPMOST = -2
+        user32.ShowWindow(hwnd, SW_RESTORE)
+        time.sleep(0.2)
+        # 模拟一次 Alt 按键，绕过 Windows 的前台窗口抢占限制。
+        user32.keybd_event(0x12, 0, 0, 0)
+        user32.keybd_event(0x12, 0, 2, 0)
+        user32.BringWindowToTop(hwnd)
+        user32.SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE)
+        user32.SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE)
+        user32.SetForegroundWindow(hwnd)
+        user32.FlashWindow(hwnd, True)
+        return bool(user32.IsWindowVisible(hwnd))
+    except Exception as exc:
+        print(f"[Cloud][Shell] 前台窗口切换失败（忽略）: {exc}")
+        return False
+
+
 def terminate_shell(proc: subprocess.Popen[Any] | None, timeout: float = 5.0) -> None:
     if proc is None:
         return

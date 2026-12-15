@@ -29,6 +29,7 @@ from cloud.session_bridge import (  # noqa: E402
     connect_page,
     deserialize_session,
     export_session,
+    focus_shell_window,
     launch_cloud_shell,
     load_session_blob,
     page_snapshot,
@@ -78,6 +79,10 @@ def cmd_login(args: argparse.Namespace) -> int:
     cdp: CdpConnection | None = None
     try:
         wait_for_cdp("127.0.0.1", port, timeout=60.0, proc=proc)
+        if focus_shell_window(DEV_SHELL_TITLE, timeout=15.0):
+            print("[Cloud][Login] 已把外壳窗口置于前台；扫码窗口是独立桌面窗口，不在浏览器标签页中。")
+        else:
+            print("[Cloud][Login] 提示：请在桌面任务栏找到标题为 'DeltaForce CloudShell [DEV]' 的独立窗口。")
         cdp = _connect(port)
         wait_document_ready(cdp, timeout=30.0)
         last_state = ""
