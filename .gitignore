@@ -19,6 +19,13 @@ config/stash_alert.json
 config/bench_state.json
 config/profit_plan.json
 
+# GitHub Actions / cloud run artifacts (may contain login cookies)
+cloud-cache/
+cloud-out/
+cloud-session*.b64
+cloud-session*.json
+cloud-session*.part*.txt
+
 # Release & build outputs
 release/
 tools/build_cache/

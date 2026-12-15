@@ -1,0 +1,209 @@
+name: Cloud Run (GitHub-hosted)
+
+on:
+  schedule:
+    # 每 3 小时运行一次（UTC；北京时间 08:23 / 11:23 / 14:23 / 17:23 / 20:23 / 23:23 / 02:23 / 05:23）
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run=一次收菜并制造；dry-run=只识别不点击；probe=只检查登录与页面"
+        type: choice
+        default: run
+        options:
+          - run
+          - dry-run
+          - probe
+      level:
+        description: "联机收益折算的制造台等级：all=全部按各自等级折算"
+        type: choice
+        default: all
+        options:
+          - all
+          - "1"
+          - "2"
+          - "3"
+      refresh_session:
+        description: "忽略 Actions Cache 中的旧会话，改用 Secret DF_SESSION_B64 重新播种（更新密钥后勾选）"
+        type: boolean
+        default: false
+      runner:
+        description: "Runner 标签；留空=windows-latest，可填自建 Windows runner 标签（定时任务需改 runs-on）"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: deltaforce-cloud-run
+  cancel-in-progress: false
+
+jobs:
+  cloud-run:
+    name: DeltaForceMaa Cloud Run
+    runs-on: ${{ inputs.runner || 'windows-latest' }}
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-cloud.txt
+
+      - name: Install minimal cloud dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-cloud.txt
+
+      - name: Ensure Microsoft Edge WebView2 Runtime
+        shell: pwsh
+        run: |
+          $guid = "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+          $keys = @(
+            "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$guid",
+            "HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$guid",
+            "HKCU:\Software\Microsoft\EdgeUpdate\Clients\$guid"
+          )
+          $installed = $false
+          foreach ($k in $keys) {
+            if (Test-Path $k) {
+              $pv = (Get-ItemProperty $k -ErrorAction SilentlyContinue).pv
+              if ($pv) {
+                Write-Host "WebView2 Runtime already installed: $pv"
+                $installed = $true
+                break
+              }
+            }
+          }
+          if (-not $installed) {
+            Write-Host "WebView2 Runtime not found; installing bootstrapper..."
+            $setup = Join-Path $env:RUNNER_TEMP "MicrosoftEdgeWebView2Setup.exe"
+            Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/p/?LinkId=2124703" -OutFile $setup
+            Start-Process -FilePath $setup -ArgumentList "/silent", "/install" -Wait
+            Write-Host "WebView2 bootstrapper finished."
+          }
+
+      - name: Restore cloud state cache
+        uses: actions/cache/restore@v4
+        with:
+          path: cloud-cache/state
+          key: df-cloud-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            df-cloud-state-
+
+      - name: Restore session cache
+        uses: actions/cache/restore@v4
+        with:
+          path: cloud-cache/session.b64
+          key: df-cloud-session-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            df-cloud-session-
+
+      - name: Prepare cloud session and output directories
+        shell: pwsh
+        env:
+          DF_SESSION_B64: ${{ secrets.DF_SESSION_B64 }}
+          DF_INPUT_REFRESH_SESSION: ${{ inputs.refresh_session || 'false' }}
+        run: |
+          New-Item -ItemType Directory -Force -Path "cloud-cache", "cloud-cache/state", "cloud-out" | Out-Null
+          $secret = [string]$env:DF_SESSION_B64
+          if ($secret) { $secret = $secret.Trim() }
+          $refresh = ("$env:DF_INPUT_REFRESH_SESSION".ToLower() -eq "true")
+          $sessionPath = Join-Path $PWD "cloud-cache/session.b64"
+          $hasCache = Test-Path $sessionPath
+
+          if ($refresh) {
+            if ([string]::IsNullOrWhiteSpace($secret)) {
+              Write-Error "refresh_session=true，但仓库没有配置 Secret DF_SESSION_B64。请先按 README-CLOUD.md 导出会话并配置 Secret。"
+              exit 1
+            }
+            [System.IO.File]::WriteAllText($sessionPath, $secret, [System.Text.Encoding]::ASCII)
+            Write-Host "Session seeded from DF_SESSION_B64 (refresh_session=true, cache ignored)."
+          } elseif ($hasCache) {
+            Write-Host "Using refreshed session restored from Actions Cache."
+          } elseif (-not [string]::IsNullOrWhiteSpace($secret)) {
+            [System.IO.File]::WriteAllText($sessionPath, $secret, [System.Text.Encoding]::ASCII)
+            Write-Host "Session seeded from DF_SESSION_B64 secret (no cache yet)."
+          } else {
+            Write-Host "::warning title=Missing cloud session::既没有会话缓存也没有 Secret DF_SESSION_B64，本次运行会因缺少会话文件而以 error 结束。"
+          }
+
+      - name: Run DeltaForceMaa in cloud
+        shell: pwsh
+        env:
+          DF_INPUT_MODE: ${{ inputs.mode || 'run' }}
+          DF_INPUT_LEVEL: ${{ inputs.level || 'all' }}
+          DF_HTTPS_PROXY: ${{ secrets.DF_HTTPS_PROXY }}
+          DF_WEBVIEW_ARGS: ${{ vars.DF_WEBVIEW_ARGS }}
+        run: |
+          $mode = "$env:DF_INPUT_MODE".Trim()
+          $level = "$env:DF_INPUT_LEVEL".Trim()
+          if (-not $mode) { $mode = "run" }
+          if (-not $level) { $level = "all" }
+          $timeout = 25 * 60
+          $cloudArgs = @(
+            "-X", "utf8", "cloud/run_cloud.py",
+            "--mode", $mode,
+            "--level", $level,
+            "--out-dir", "cloud-out",
+            "--session-in", "cloud-cache/session.b64",
+            "--session-out", "cloud-cache/session.b64",
+            "--state-in", "cloud-cache/state",
+            "--state-out", "cloud-cache/state",
+            "--task-timeout", "$timeout"
+          )
+          & python @cloudArgs
+          $code = $LASTEXITCODE
+          "CLOUD_EXIT_CODE=$code" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          exit $code
+
+      - name: Publish job summary
+        if: always()
+        shell: pwsh
+        run: |
+          $report = Join-Path $PWD "cloud-out/report.md"
+          if (Test-Path $report) {
+            Get-Content -Raw -Encoding utf8 $report | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          } else {
+            "未生成 cloud-out/report.md，请查看工作流日志。" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          }
+
+      - name: Upload sanitized run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cloud-out
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save refreshed session cache
+        if: ${{ always() && hashFiles('cloud-cache/session.b64') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: cloud-cache/session.b64
+          key: df-cloud-session-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save cloud state cache
+        if: ${{ always() && hashFiles('cloud-cache/state/**') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: cloud-cache/state
+          key: df-cloud-state-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Cleanup stray cloud shell processes
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Process -Name "maaend-cloud" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue

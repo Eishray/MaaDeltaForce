@@ -1,0 +1,8 @@
+# GitHub Actions 云端运行所需的最小依赖（不包含 PySide6 / Fluent GUI / pywin32）
+maafw==5.16.1
+numpy>=2.0.0
+PyYAML>=6.0.2
+ruamel.yaml>=0.18.6
+rapidfuzz>=3.9.0
+websocket-client>=1.8.0
+Pillow>=10.4.0

@@ -82,6 +82,16 @@
 2. 首次启动会弹出 6 步新手引导，按提示点击「启动云游戏外壳」，在弹出的 720p 腾讯 START 云游戏窗口中登录你的游戏账号（登录态会自动保存在本地）。
 3. 回到控制台点击「**启动无人值守循环**」或「**单次收菜并制造**」即可全自动运行。
 
+### 方式二：GitHub Actions 云端运行（无需常开电脑）
+
+仓库已内置 GitHub-hosted Windows runner 工作流 [`.github/workflows/cloud-run.yml`](.github/workflows/cloud-run.yml)：通过 Actions 定时触发，自动启动 WebView2 云游戏外壳、注入已登录会话、执行一次「收菜并制造」、退出云游戏，并把脱敏报告上传为 artifact。无需在本地常开 GUI。
+
+1. 本机执行 `python -X utf8 cloud\session_cli.py login` 扫码登录，生成 `cloud-session.b64`；
+2. 把整行内容保存为仓库 Secret **`DF_SESSION_B64`**；
+3. 在 Actions 页面手动运行工作流（先选 `probe` 验证登录，再选 `run`），之后按 cron 自动调度。
+
+完整配置、缓存机制、登录过期处理与自建 runner 说明见 **[README-CLOUD.md](./README-CLOUD.md)**。
+
 ### 💡 运行环境要求
 
 - **操作系统**：Windows 10 / Windows 11（64 位）
