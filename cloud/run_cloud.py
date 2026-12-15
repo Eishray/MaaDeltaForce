@@ -42,6 +42,7 @@ from cloud.session_bridge import (  # noqa: E402
     classify_page_state,
     connect_page,
     export_session,
+    force_viewport,
     launch_cloud_shell,
     load_session_blob,
     page_snapshot,
@@ -289,6 +290,9 @@ def _child_env() -> dict[str, str]:
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
+    # GitHub-hosted Windows runner 默认桌面仅 1024x768，固定 CSS 视口/截图为 1280x720，
+    # 与 Pipeline 的 720p 坐标体系保持一致。
+    env.setdefault("DF_CLOUD_VIEWPORT", "1280x720")
     proxy = (env.get("DF_HTTPS_PROXY") or "").strip()
     if proxy:
         env.setdefault("HTTPS_PROXY", proxy)
@@ -546,6 +550,7 @@ def _run_core(
         )
         wait_for_cdp("127.0.0.1", port, timeout=60.0, proc=shell_proc, require_http=True)
         cdp = connect_page("127.0.0.1", port, timeout=20.0, attempts=5, retry_delay=1.2)
+        force_viewport(cdp, 1280, 720)
         summary = apply_session(cdp, session_data, url=args.url)
         print(
             "[Cloud] 会话注入完成: "

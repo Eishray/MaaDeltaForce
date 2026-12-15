@@ -351,6 +351,19 @@ def capture_screenshot_png(cdp: CdpConnection) -> bytes:
     return base64.b64decode(data)
 
 
+def force_viewport(cdp: CdpConnection, width: int = 1280, height: int = 720) -> bool:
+    """固定云端页面 CSS 视口与 CDP 截图尺寸，规避 1024x768 runner 桌面把 WebView2 压窄的问题。"""
+    try:
+        cdp.call(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": int(width), "height": int(height), "deviceScaleFactor": 1, "mobile": False},
+        )
+        return True
+    except Exception as exc:
+        print(f"[Cloud][Session] 设置页面视口 {width}x{height} 失败（忽略）: {exc}")
+        return False
+
+
 # ---------------------------------------------------------------------------
 # localStorage / Cookie 会话导入导出
 # ---------------------------------------------------------------------------

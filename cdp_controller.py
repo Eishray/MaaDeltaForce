@@ -3,6 +3,8 @@ from __future__ import annotations
 import base64
 import io
 import json
+import os
+import re
 import time
 import urllib.request
 from typing import Any
@@ -148,10 +150,32 @@ class CdpCloudController(CustomController):
         except Exception:
             pass
 
+    def _apply_forced_viewport(self) -> bool:
+        """云端 runner 的物理桌面可能只有 1024x768，WebView2 窗口会被压缩，导致 1280x720 ROI 越界。
+
+        通过 CDP 设备指标覆盖把 CSS 视口与截图固定为 DF_CLOUD_VIEWPORT（由 cloud/run_cloud.py 注入，
+        例如 1280x720），无需修改 runner 分辨率。桌面本地模式不设置该变量时保持原行为。
+        """
+        spec = (os.environ.get("DF_CLOUD_VIEWPORT") or "").strip().lower()
+        if not spec:
+            return False
+        m = re.match(r"^(\d{3,4})\s*x\s*(\d{3,4})$", spec)
+        if not m:
+            print(f"[CDP] ⚠️ 忽略无效的 DF_CLOUD_VIEWPORT={spec!r}（示例: 1280x720）")
+            return False
+        width, height = int(m.group(1)), int(m.group(2))
+        self._send_cdp(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": False},
+        )
+        print(f"[CDP] 已强制页面视口为 {width}x{height}（DF_CLOUD_VIEWPORT）")
+        return True
+
     def connect(self) -> bool:
         try:
             ws_url = self._discover_ws_url()
             self._ws = websocket.create_connection(ws_url, timeout=self.timeout, http_proxy_host=None)
+            self._apply_forced_viewport()
             self._refresh_viewport_metrics()
             print(
                 f"[CDP] 已连接 {ws_url} | css={int(self._css_w)}x{int(self._css_h)} "

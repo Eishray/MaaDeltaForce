@@ -131,6 +131,16 @@ GitHub-hosted runner 每台都是新机器，WebView2 / Chromium 在 Windows 上
 
 已通过两类实测：合成站点验证了完整闭环（写入 Cookie+localStorage → 全新 profile 导入 → 恢复已登录页面）；真实 START 页面验证了外壳启动、CDP 截图与登录态识别（未登录时正确判定 `login_required`）。若腾讯后续把登录态迁移到 IndexedDB，需要扩展桥接逻辑。
 
+### 为什么云端要强制 1280x720 视口
+
+GitHub-hosted Windows runner 的虚拟桌面默认只有 1024x768，`maaend-cloud.exe` 请求 1280x720 窗口时会被系统压窄成约 1028x720，导致 720p Pipeline 的 ROI/坐标大量越界（MaaFramework 日志会出现 `roi is out of range [image.size()=[1028,720]]`），识别不到「生涯 / 启动」等按钮而无法进入游戏。
+
+云端流程因此通过 CDP `Emulation.setDeviceMetricsOverride` 把页面 CSS 视口与截图固定为 **1280x720**：
+
+- `cloud/run_cloud.py` 启动后立即调用 `force_viewport(cdp, 1280, 720)`；
+- 调用 `maa_runner.py` 时注入环境变量 `DF_CLOUD_VIEWPORT=1280x720`，`CdpCloudController` 在 `connect()` 时再次应用覆盖；
+- 桌面本地开发/`--controller cloud` 不设置该变量时行为不变。
+
 ### 工作流参数与退出码
 
 `cloud/run_cloud.py` 退出码：
