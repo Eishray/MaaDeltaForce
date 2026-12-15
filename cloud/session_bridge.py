@@ -58,6 +58,11 @@ LOGGED_IN_TEXT_MARKERS = (
     "进入游戏",
     "秒玩",
     "继续游戏",
+    # 已登录后的 START 云游戏启动器/游戏内菜单特征（登录页与未登录首页不会出现这些文案）
+    "菜单栏在这里",
+    "剩余时长",
+    "Shift+Tab可快速唤起",
+    "启用全屏",
 )
 # Network.setCookies 接受的字段白名单（去掉 size/session 等只读字段，避免跨 Chrome 版本报错）。
 _COOKIE_FIELDS = (
@@ -183,7 +188,9 @@ def wait_for_cdp(
     timeout: float = 60.0,
     proc: subprocess.Popen[Any] | None = None,
     poll: float = 0.5,
+    require_http: bool = False,
 ) -> list[dict[str, Any]]:
+    """等待 page target 出现；require_http=True 时同时等待外壳从 about:blank 导航到网页，避免连接到即将被替换的 target。"""
     deadline = time.monotonic() + float(timeout)
     last_error = ""
     while time.monotonic() < deadline:
@@ -191,7 +198,10 @@ def wait_for_cdp(
             raise RuntimeError(f"云游戏外壳在 CDP 就绪前退出（exit={proc.returncode}），请检查 WebView2 Runtime")
         try:
             pages = list_page_targets(host, port)
-            if pages:
+            if pages and (
+                not require_http
+                or any(str(p.get("url") or "").startswith(("http://", "https://")) for p in pages)
+            ):
                 return pages
         except Exception as exc:
             last_error = str(exc)
@@ -199,12 +209,30 @@ def wait_for_cdp(
     raise TimeoutError(f"等待 CDP 127.0.0.1:{port} 超时 ({timeout}s) {last_error}")
 
 
-def connect_page(host: str = "127.0.0.1", port: int = 9229, timeout: float = 15.0) -> CdpConnection:
-    pages = list_page_targets(host, port)
-    if not pages:
-        raise RuntimeError(f"127.0.0.1:{port} 没有可连接的 page target")
-    chosen = next((p for p in pages if "start.qq.com" in (p.get("url") or "")), pages[0])
-    return CdpConnection(chosen["webSocketDebuggerUrl"], timeout=timeout)
+def connect_page(
+    host: str = "127.0.0.1",
+    port: int = 9229,
+    timeout: float = 15.0,
+    attempts: int = 1,
+    retry_delay: float = 1.0,
+) -> CdpConnection:
+    pages: list[dict[str, Any]] = []
+    last_exc: Exception | None = None
+    for attempt in range(max(1, int(attempts))):
+        try:
+            pages = list_page_targets(host, port)
+            if not pages:
+                raise RuntimeError(f"127.0.0.1:{port} 没有可连接的 page target")
+            http_pages = [p for p in pages if str(p.get("url") or "").startswith(("http://", "https://"))]
+            candidates = http_pages or pages
+            chosen = next((p for p in candidates if "start.qq.com" in (p.get("url") or "")), candidates[0])
+            return CdpConnection(chosen["webSocketDebuggerUrl"], timeout=timeout)
+        except Exception as exc:
+            last_exc = exc
+            if attempt + 1 >= max(1, int(attempts)):
+                break
+            time.sleep(retry_delay)
+    raise RuntimeError(f"连接 CDP 127.0.0.1:{port} 失败（重试 {attempts} 次）: {last_exc}")
 
 
 def pick_free_port(preferred: int = 0) -> int:

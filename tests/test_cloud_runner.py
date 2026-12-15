@@ -164,6 +164,9 @@ class CloudSessionTests(unittest.TestCase):
         self.assertEqual(classify_page_state("QQ登录 微信登录 扫码登录"), "login_required")
         self.assertEqual(classify_page_state("开始游戏 启动游戏 继续游戏"), "logged_in")
         self.assertEqual(classify_page_state("QQ登录 启动游戏"), "login_required")
+        # 登录后 START 启动器/游戏内菜单的真实文案：没有「启动游戏」也必须是 logged_in。
+        launcher_text = "菜单栏在这里（Shift+Tab可快速唤起） 剩余时长：9小时57分钟 启用全屏 退出游戏"
+        self.assertEqual(classify_page_state(launcher_text), "logged_in")
         self.assertEqual(classify_page_state(""), "unknown")
         self.assertEqual(classify_page_state("加载中..."), "unknown")
 

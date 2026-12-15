@@ -544,8 +544,8 @@ def _run_core(
             profile_dir=profile_dir,
             port=port,
         )
-        wait_for_cdp("127.0.0.1", port, timeout=60.0, proc=shell_proc)
-        cdp = connect_page("127.0.0.1", port, timeout=15.0)
+        wait_for_cdp("127.0.0.1", port, timeout=60.0, proc=shell_proc, require_http=True)
+        cdp = connect_page("127.0.0.1", port, timeout=20.0, attempts=5, retry_delay=1.2)
         summary = apply_session(cdp, session_data, url=args.url)
         print(
             "[Cloud] 会话注入完成: "

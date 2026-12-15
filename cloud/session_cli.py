@@ -47,8 +47,8 @@ from cloud.session_bridge import (  # noqa: E402
 SECRET_LIMIT_BYTES = 48 * 1024
 
 
-def _connect(port: int) -> CdpConnection:
-    return connect_page("127.0.0.1", int(port), timeout=15.0)
+def _connect(port: int, attempts: int = 3) -> CdpConnection:
+    return connect_page("127.0.0.1", int(port), timeout=20.0, attempts=attempts, retry_delay=1.2)
 
 
 def _print_current_state(cdp: CdpConnection) -> tuple[str, dict[str, Any]]:
@@ -78,13 +78,29 @@ def cmd_login(args: argparse.Namespace) -> int:
     )
     cdp: CdpConnection | None = None
     try:
-        wait_for_cdp("127.0.0.1", port, timeout=60.0, proc=proc)
+        # 先等外壳从 about:blank 真正导航到网页，再连接 page target，避免导航替换 target 导致连接超时。
+        wait_for_cdp("127.0.0.1", port, timeout=60.0, proc=proc, require_http=True)
         if focus_shell_window(DEV_SHELL_TITLE, timeout=15.0):
             print("[Cloud][Login] 已把外壳窗口置于前台；扫码窗口是独立桌面窗口，不在浏览器标签页中。")
         else:
             print("[Cloud][Login] 提示：请在桌面任务栏找到标题为 'DeltaForce CloudShell [DEV]' 的独立窗口。")
-        cdp = _connect(port)
-        wait_document_ready(cdp, timeout=30.0)
+        last_exc: Exception | None = None
+        for attempt in range(1, 6):
+            try:
+                candidate = connect_page("127.0.0.1", port, timeout=20.0, attempts=1)
+                if wait_document_ready(candidate, timeout=20.0):
+                    cdp = candidate
+                    break
+                candidate.close()
+                raise RuntimeError("页面在 20 秒内未完成加载")
+            except Exception as exc:
+                last_exc = exc
+                if attempt >= 5:
+                    raise RuntimeError(f"连接登录页面失败（已重试 5 次）: {last_exc}") from exc
+                print(f"[Cloud][Login] 页面连接重试 {attempt}/5: {exc}")
+                time.sleep(1.5)
+        if cdp is None:
+            raise RuntimeError("连接登录页面失败")
         last_state = ""
 
         def _on_tick(snap: dict[str, Any], state: str) -> None:
