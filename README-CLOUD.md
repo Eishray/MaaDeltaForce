@@ -181,7 +181,13 @@ GitHub-hosted Windows runner 的虚拟桌面默认只有 1024x768，`maaend-clou
 
 ### 区域与延迟
 
-GitHub-hosted `windows-latest` 位于 GitHub/Azure 的海外区域，访问腾讯 START 云游戏时可能遇到地区限制、排队或高延迟。代码层面已经完整跑通「自动启动外壳 → CDP 会话注入 → MaaFramework → 退游」；如果实测云游戏串流在海外 runner 上不可用：
+GitHub-hosted `windows-latest` 位于 GitHub/Azure 的海外区域，访问腾讯 START 云游戏时可能遇到地区限制、排队、高延迟或云游戏客户端直接报错「连接断开，游戏已退出: -1」。已实测的典型表现是：
+
+- 登录态注入与 START 页面正常，但云游戏流媒体在海外 runner 上可能长时间排队后断开；
+- 相同会话与同一套 Pipeline 在中国大陆本机网络上可以完成完整一轮「进入游戏 → 点击顶部「特勤处」标签 → 收菜/制造」，并正确识别四个制造台；
+- 工作流已对排队、加载和断开弹窗做了等待与重试处理，但无法改变海外出口到腾讯 START 流媒体服务器的链路质量。
+
+如果实测云游戏串流在海外 runner 上不可用：
 
 1. 在一台位于中国大陆的 Windows 机器上安装 GitHub Actions self-hosted runner；
 2. 手动触发工作流时在 `runner` 输入里填写该 runner 的标签；
