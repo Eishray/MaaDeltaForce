@@ -5,6 +5,7 @@
         "timeout": 900000,
         "next": [
             "BlackSiteCraftPageReady",
+            "[JumpBack]CloudDisconnectDismiss",
             "[JumpBack]CtrlWNoticeDismiss",
             "[JumpBack]PopupDismissEscMenu",
             "[JumpBack]PopupDismissObservationNotice",

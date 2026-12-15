@@ -7,6 +7,7 @@
         "next": [
             "BlackSiteCraftPageReady",
             "CloudGameLobbyReady",
+            "[JumpBack]CloudDisconnectDismiss",
             "[JumpBack]CtrlWNoticeDismiss",
             "[JumpBack]PopupDismissObservationNotice",
             "[JumpBack]PopupDismissEventContinue",
@@ -48,6 +49,38 @@
             75
         ],
         "action": "DoNothing",
+        "post_delay": 3000
+    },
+    "CloudDisconnectedDialog": {
+        "recognition": "OCR",
+        "expected": "连接断开|游戏已退出",
+        "roi": [
+            420,
+            280,
+            440,
+            130
+        ],
+        "action": "DoNothing"
+    },
+    "CloudDisconnectedConfirmBtn": {
+        "recognition": "OCR",
+        "expected": "确定",
+        "roi": [
+            470,
+            340,
+            340,
+            90
+        ],
+        "action": "DoNothing"
+    },
+    "CloudDisconnectDismiss": {
+        "recognition": "And",
+        "all_of": [
+            "CloudDisconnectedDialog",
+            "CloudDisconnectedConfirmBtn"
+        ],
+        "box_index": 1,
+        "action": "Click",
         "post_delay": 3000
     },
     "CloudConfirmKickOtherDevice": {
