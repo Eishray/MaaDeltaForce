@@ -104,7 +104,7 @@ on:
 
 GitHub 的定时任务可能延迟数分钟到数十分钟；每个任务只跑一次「收菜并制造」后退出。需要调整频率直接改 `cron` 即可（GitHub 最短间隔约 5 分钟，公开仓库的 standard runner 分钟数不计费；私有仓库按账户额度计费）。
 
-> 实测 GitHub-hosted 海外 runner 启动腾讯 START 云游戏可能排队 15-20 分钟；工作流已把单步任务超时设为 45 分钟、job 超时设为 70 分钟，避免刚进入游戏就被终止。若长期排队过久，建议改用中国大陆的自建 Windows runner。
+> 正常进入并完成一轮游戏只需约 1-3 分钟。工作流把单步任务超时设为 12 分钟、job 超时设为 35 分钟；任务执行期间每 15 秒通过独立 CDP 连接抓一张 `live-*.jpg`（同时写入 `cloud-out`），若流程在 12 分钟内卡住，超时后会连同这些周期截图一起上传，便于直接定位停在哪一屏。若云游戏流媒体在海外 runner 上持续报「连接断开，游戏已退出: -1」，建议改用中国大陆的自建 Windows runner。
 
 ### 5. 登录过期后如何更新
 
@@ -159,7 +159,8 @@ GitHub-hosted Windows runner 的虚拟桌面默认只有 1024x768，`maaend-clou
 - `report.json`：结构化结果（不含任何 Cookie/Token）；
 - `task.log`：项目运行日志的脱敏副本；
 - `maafw-digest.log`：MaaFramework 识别/节点流转日志的脱敏摘要（有生成日志时）；
-- `01-start.jpg` / `02-after-task.jpg` / `03-final.jpg`：脱敏截图（左上角 CN-UID 水印区、左下角聊天区涂黑；登录失效时保存的 `01-login-required.jpg` 会额外遮盖二维码）。
+- `01-start.jpg` / `02-after-task.jpg` / `03-final.jpg`：脱敏截图（左上角 CN-UID 水印区、左下角聊天区涂黑；登录失效时保存的 `01-login-required.jpg` 会额外遮盖二维码）；
+- `live-01-*.jpg`：主任务执行期间每 15 秒（可用环境变量 `DF_CLOUD_SCREENSHOT_INTERVAL` 调整）抓取的实时脱敏截图，用于定位卡在哪一屏。
 
 `cloud-out` 随工作流 artifact 上传（保留 14 天）。
 
@@ -181,11 +182,11 @@ GitHub-hosted Windows runner 的虚拟桌面默认只有 1024x768，`maaend-clou
 
 ### 区域与延迟
 
-GitHub-hosted `windows-latest` 位于 GitHub/Azure 的海外区域，访问腾讯 START 云游戏时可能遇到地区限制、排队、高延迟或云游戏客户端直接报错「连接断开，游戏已退出: -1」。已实测的典型表现是：
+GitHub-hosted `windows-latest` 位于 GitHub/Azure 的海外区域，访问腾讯 START 云游戏时可能遇到地区限制、流媒体连接不稳定或直接报错「连接断开，游戏已退出: -1」。已实测的典型表现是：
 
-- 登录态注入与 START 页面正常，但云游戏流媒体在海外 runner 上可能长时间排队后断开；
+- 登录态注入与 START 页面正常，云游戏流媒体在海外 runner 上偶发「连接断开，游戏已退出: -1」；
 - 相同会话与同一套 Pipeline 在中国大陆本机网络上可以完成完整一轮「进入游戏 → 点击顶部「特勤处」标签 → 收菜/制造」，并正确识别四个制造台；
-- 工作流已对排队、加载和断开弹窗做了等待与重试处理，但无法改变海外出口到腾讯 START 流媒体服务器的链路质量。
+- 工作流已对加载、断开弹窗、模式选择卡片、3D 特勤处大厅返回大厅等界面做了处理，并在任务执行期间每 15 秒抓一次实时截图写入 artifact，卡住时可直接看 `live-*.jpg` 判断停在哪一屏。
 
 如果实测云游戏串流在海外 runner 上不可用：
 

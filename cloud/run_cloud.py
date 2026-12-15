@@ -302,11 +302,79 @@ def _child_env() -> dict[str, str]:
     return env
 
 
-def run_task_step(python: str, port: int, step: TaskStep, log_path: Path, timeout_sec: int) -> int:
+class LiveScreenshotSampler(threading.Thread):
+    """任务执行期间每 N 秒通过独立 CDP 连接抓一帧脱敏截图，便于卡住时定位游戏画面。"""
+
+    def __init__(
+        self,
+        port: int,
+        out_dir: Path,
+        result: RunResult | None,
+        *,
+        step_index: int = 1,
+        interval: float = 15.0,
+        max_frames: int = 60,
+    ) -> None:
+        super().__init__(daemon=True)
+        self.port = int(port)
+        self.out_dir = out_dir
+        self.result = result
+        self.step_index = int(step_index)
+        self.interval = max(3.0, float(interval))
+        self.max_frames = max(1, int(max_frames))
+        self._stop = threading.Event()
+
+    def stop(self) -> None:
+        self._stop.set()
+
+    def run(self) -> None:
+        while not self._stop.is_set() and self.count < self.max_frames:
+            cdp = None
+            try:
+                cdp = connect_page("127.0.0.1", self.port, timeout=8.0, attempts=1)
+                raw = capture_screenshot_png(cdp)
+                name = f"live-{self.step_index:02d}-{self.count:02d}.jpg"
+                if save_sanitized_screenshot(raw, self.out_dir / name):
+                    self.count += 1
+                    if self.result is not None and name not in self.result.screenshots:
+                        self.result.screenshots.append(name)
+                    print(f"[Cloud] 实时截图: {name}", flush=True)
+            except Exception as exc:
+                print(f"[Cloud] 实时截图失败（忽略）: {exc}", flush=True)
+            finally:
+                if cdp is not None:
+                    try:
+                        cdp.close()
+                    except Exception:
+                        pass
+            self._stop.wait(self.interval)
+
+    count = 0
+
+
+def run_task_step(
+    python: str,
+    port: int,
+    step: TaskStep,
+    log_path: Path,
+    timeout_sec: int,
+    *,
+    out_dir: Path | None = None,
+    result: RunResult | None = None,
+    step_index: int = 1,
+) -> int:
     cmd = build_maa_command(python, port, step)
     print(f"[Cloud][Task] 开始 {step.name}: maa_runner --task {step.task} {' '.join(step.extra_args)}", flush=True)
     env = _child_env()
     timed_out = threading.Event()
+    sampler: LiveScreenshotSampler | None = None
+    if out_dir is not None:
+        try:
+            interval = float(os.environ.get("DF_CLOUD_SCREENSHOT_INTERVAL") or 15.0)
+        except ValueError:
+            interval = 15.0
+        sampler = LiveScreenshotSampler(port, out_dir, result, step_index=step_index, interval=interval)
+        sampler.start()
 
     def _kill() -> None:
         timed_out.set()
@@ -315,33 +383,38 @@ def run_task_step(python: str, port: int, step: TaskStep, log_path: Path, timeou
         except Exception:
             pass
 
-    with log_path.open("a", encoding="utf-8", errors="replace") as log_file:
-        log_file.write(f"\n===== [{datetime.now().astimezone().isoformat(timespec='seconds')}] {step.name}: {step.task} =====\n")
-        log_file.flush()
-        proc = subprocess.Popen(
-            cmd,
-            cwd=str(PROJECT_ROOT),
-            env=env,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            bufsize=1,
-        )
-        timer = threading.Timer(max(10, int(timeout_sec)), _kill)
-        timer.daemon = True
-        timer.start()
-        try:
-            assert proc.stdout is not None
-            for line in proc.stdout:
-                sys.stdout.write(line)
-                sys.stdout.flush()
-                log_file.write(line)
-                log_file.flush()
-            rc = proc.wait()
-        finally:
-            timer.cancel()
+    try:
+        with log_path.open("a", encoding="utf-8", errors="replace") as log_file:
+            log_file.write(f"\n===== [{datetime.now().astimezone().isoformat(timespec='seconds')}] {step.name}: {step.task} =====\n")
+            log_file.flush()
+            proc = subprocess.Popen(
+                cmd,
+                cwd=str(PROJECT_ROOT),
+                env=env,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                bufsize=1,
+            )
+            timer = threading.Timer(max(10, int(timeout_sec)), _kill)
+            timer.daemon = True
+            timer.start()
+            try:
+                assert proc.stdout is not None
+                for line in proc.stdout:
+                    sys.stdout.write(line)
+                    sys.stdout.flush()
+                    log_file.write(line)
+                    log_file.flush()
+                rc = proc.wait()
+            finally:
+                timer.cancel()
+    finally:
+        if sampler is not None:
+            sampler.stop()
+            sampler.join(timeout=2.0)
     if timed_out.is_set():
         msg = f"[Cloud][Task] {step.name} 执行超过 {timeout_sec}s，已终止"
         print(msg)
@@ -583,8 +656,17 @@ def _run_core(
 
         steps = build_task_steps(args.mode, args.level)
         all_ok = True
-        for step in steps:
-            rc = run_task_step(sys.executable, port, step, log_path, int(args.task_timeout))
+        for step_index, step in enumerate(steps, start=1):
+            rc = run_task_step(
+                sys.executable,
+                port,
+                step,
+                log_path,
+                int(args.task_timeout),
+                out_dir=out_dir,
+                result=result,
+                step_index=step_index,
+            )
             result.step_results.append({"name": step.name, "task": step.task, "exit_code": rc})
             if step.required and rc != 0:
                 all_ok = False
@@ -595,7 +677,16 @@ def _run_core(
 
         if all_ok and args.mode == "run":
             exit_step = TaskStep(name="exit-cloud-game", task="ExitCloudGameEntry", required=False)
-            exit_rc = run_task_step(sys.executable, port, exit_step, log_path, 90)
+            exit_rc = run_task_step(
+                sys.executable,
+                port,
+                exit_step,
+                log_path,
+                90,
+                out_dir=out_dir,
+                result=result,
+                step_index=99,
+            )
             result.step_results.append({"name": exit_step.name, "task": exit_step.task, "exit_code": exit_rc})
             if exit_rc != 0:
                 print("[Cloud] 提示：优雅退出云游戏未成功（不影响本次收菜/制造结果），关闭外壳后会由平台回收会话。")
