@@ -91,18 +91,37 @@
         "key": 9,
         "post_delay": 1200
     },
-    "ReadyRoomPressTabHint": {
+    "CtrlWNoticeText": {
         "recognition": "OCR",
-        "expected": "进入特勤处",
+        "expected": "窗口模式下|全屏模式下进行游戏",
         "roi": [
-            60,
-            670,
-            270,
-            50
+            100,
+            20,
+            800,
+            80
         ],
-        "action": "ClickKey",
-        "key": 9,
-        "post_delay": 1600
+        "action": "DoNothing"
+    },
+    "CtrlWNoticeNoMoreBtn": {
+        "recognition": "OCR",
+        "expected": "不再提示",
+        "roi": [
+            950,
+            25,
+            200,
+            65
+        ],
+        "action": "DoNothing"
+    },
+    "CtrlWNoticeDismiss": {
+        "recognition": "And",
+        "all_of": [
+            "CtrlWNoticeText",
+            "CtrlWNoticeNoMoreBtn"
+        ],
+        "box_index": 1,
+        "action": "Click",
+        "post_delay": 1500
     },
     "PopupDismissEscMenu": {
         "recognition": "OCR",

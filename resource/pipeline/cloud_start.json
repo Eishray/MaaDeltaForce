@@ -2,14 +2,13 @@
     "CloudStartEntry": {
         "recognition": "DirectHit",
         "action": "DoNothing",
-        "timeout": 180000,
+        "timeout": 900000,
         "rate_limit": 1500,
         "next": [
             "BlackSiteCraftPageReady",
             "CloudGameLobbyReady",
+            "[JumpBack]CtrlWNoticeDismiss",
             "[JumpBack]PopupDismissObservationNotice",
-            "[JumpBack]ReadyRoomPressTab",
-            "[JumpBack]ReadyRoomPressTabHint",
             "[JumpBack]PopupDismissEventContinue",
             "[JumpBack]ModeSelectConfirmEnterHazard",
             "[JumpBack]ModeSelectEnterHazard",
@@ -22,9 +21,22 @@
             "[JumpBack]CloudStartClickLaunch",
             "[JumpBack]CloudStartClickReconnect",
             "[JumpBack]CloudStartWaitQueue",
+            "[JumpBack]GameClientLoadingWait",
             "[JumpBack]GamePreloadingWait",
             "CloudStartLoginRequired"
         ]
+    },
+    "GameClientLoadingWait": {
+        "recognition": "OCR",
+        "expected": "正在初始化|正在获取版本信息|正在加载游戏|正在加载资源|正在校验|正在更新",
+        "roi": [
+            20,
+            670,
+            450,
+            50
+        ],
+        "action": "DoNothing",
+        "post_delay": 3000
     },
     "GamePreloadingWait": {
         "recognition": "OCR",

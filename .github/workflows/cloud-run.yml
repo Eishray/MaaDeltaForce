@@ -44,7 +44,7 @@ jobs:
   cloud-run:
     name: DeltaForceMaa Cloud Run
     runs-on: ${{ inputs.runner || 'windows-latest' }}
-    timeout-minutes: 45
+    timeout-minutes: 70
     env:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: "utf-8"
@@ -151,7 +151,8 @@ jobs:
           $level = "$env:DF_INPUT_LEVEL".Trim()
           if (-not $mode) { $mode = "run" }
           if (-not $level) { $level = "all" }
-          $timeout = 25 * 60
+          # GitHub-hosted 海外 runner 启动 START 云游戏可能排队 15-20 分钟，给单次任务留足 45 分钟。
+          $timeout = 45 * 60
           $cloudArgs = @(
             "-X", "utf8", "cloud/run_cloud.py",
             "--mode", $mode,

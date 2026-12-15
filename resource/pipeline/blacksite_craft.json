@@ -2,13 +2,12 @@
     "EnterBlackSiteEntry": {
         "recognition": "DirectHit",
         "action": "DoNothing",
-        "timeout": 180000,
+        "timeout": 900000,
         "next": [
             "BlackSiteCraftPageReady",
+            "[JumpBack]CtrlWNoticeDismiss",
             "[JumpBack]PopupDismissEscMenu",
             "[JumpBack]PopupDismissObservationNotice",
-            "[JumpBack]ReadyRoomPressTab",
-            "[JumpBack]ReadyRoomPressTabHint",
             "[JumpBack]PopupDismissEventContinue",
             "[JumpBack]ModeSelectConfirmEnterHazard",
             "[JumpBack]ModeSelectEnterHazard",
@@ -16,6 +15,7 @@
             "[JumpBack]ModeSelectSwitchToPermanentTab",
             "[JumpBack]CloudConfirmKickOtherDevice",
             "[JumpBack]LauncherClickLaunch",
+            "[JumpBack]GameClientLoadingWait",
             "[JumpBack]GamePreloadingWait",
             "[JumpBack]BlackSiteClickUpgradeCraftTab",
             "[JumpBack]BlackSiteClickTopTab",
