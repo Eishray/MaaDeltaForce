@@ -1,0 +1,4290 @@
+[
+  {
+    "id": 1,
+    "exchangeId": "3710030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37100300001",
+    "ammoName": "5.56x45mm M855",
+    "materials": [
+      {
+        "objectId": "15030010001",
+        "name": "军用移动电源",
+        "count": 6
+      },
+      {
+        "objectId": "15080050078",
+        "name": "袋装咖啡豆",
+        "count": 2
+      },
+      {
+        "objectId": "15080050019",
+        "name": "酒店宣传海报",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "exchangeId": "3710040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37100400001",
+    "ammoName": "5.56x45mm M855A1",
+    "materials": [
+      {
+        "objectId": "15080050068",
+        "name": "胶囊咖啡机套组",
+        "count": 1
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 4
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 8
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "exchangeId": "3711030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37110300001",
+    "ammoName": "7.62x39mm PS",
+    "materials": [
+      {
+        "objectId": "15060080016",
+        "name": "大豆蛋白粉包",
+        "count": 4
+      },
+      {
+        "objectId": "15060080010",
+        "name": "香喷喷炒面",
+        "count": 5
+      },
+      {
+        "objectId": "15080010004",
+        "name": "太阳碟",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "exchangeId": "3711040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37110400001",
+    "ammoName": "7.62x39mm BP",
+    "materials": [
+      {
+        "objectId": "15080050093",
+        "name": "优秀雇员奖杯",
+        "count": 2
+      },
+      {
+        "objectId": "15080050068",
+        "name": "胶囊咖啡机套组",
+        "count": 3
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "exchangeId": "3712030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37120300001",
+    "ammoName": "5.45x39mm PS",
+    "materials": [
+      {
+        "objectId": "15080050012",
+        "name": "“起舞的女郎”挂饰",
+        "count": 3
+      },
+      {
+        "objectId": "15080050026",
+        "name": "三角洲特种部队：黑鹰坠落-战队之刃",
+        "count": 5
+      },
+      {
+        "objectId": "15080050077",
+        "name": "调料套组",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "exchangeId": "3712040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37120400001",
+    "ammoName": "5.45x39mm BT",
+    "materials": [
+      {
+        "objectId": "15040010014",
+        "name": "阿萨拉风情水壶",
+        "count": 3
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "exchangeId": "3713030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37130300001",
+    "ammoName": "5.8x42mm DVP88",
+    "materials": [
+      {
+        "objectId": "15080050074",
+        "name": "英式袋泡茶",
+        "count": 2
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 5
+      },
+      {
+        "objectId": "15080050019",
+        "name": "酒店宣传海报",
+        "count": 2
+      },
+      {
+        "objectId": "15030010007",
+        "name": "DVD光驱",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "exchangeId": "3713040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37130400001",
+    "ammoName": "5.8x42mm DBP10",
+    "materials": [
+      {
+        "objectId": "15020010024",
+        "name": "高出力粉碎钳",
+        "count": 5
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 6
+      },
+      {
+        "objectId": "15040010021",
+        "name": "枪械零件",
+        "count": 2
+      },
+      {
+        "objectId": "15020010034",
+        "name": "低级燃料",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "exchangeId": "3714030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37140300001",
+    "ammoName": "9x39mm SP5",
+    "materials": [
+      {
+        "objectId": "15080050008",
+        "name": "古怪的海盗银币",
+        "count": 6
+      },
+      {
+        "objectId": "15080050026",
+        "name": "三角洲特种部队：黑鹰坠落-战队之刃",
+        "count": 3
+      },
+      {
+        "objectId": "15080050078",
+        "name": "袋装咖啡豆",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "exchangeId": "3714040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37140400001",
+    "ammoName": "9x39mm SP6",
+    "materials": [
+      {
+        "objectId": "15080050092",
+        "name": "卫队金扳指",
+        "count": 2
+      },
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 3
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 3
+      },
+      {
+        "objectId": "15080050021",
+        "name": "阿萨拉时尚周刊",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "exchangeId": "3715040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37150400001",
+    "ammoName": "6.8x51mm FMJ",
+    "materials": [
+      {
+        "objectId": "15080050095",
+        "name": "脑机控制端子",
+        "count": 1
+      },
+      {
+        "objectId": "15020010024",
+        "name": "高出力粉碎钳",
+        "count": 4
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 5
+      },
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "exchangeId": "3716030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37160300001",
+    "ammoName": "12.7x55mm PS12A",
+    "materials": [
+      {
+        "objectId": "15040010014",
+        "name": "阿萨拉风情水壶",
+        "count": 3
+      },
+      {
+        "objectId": "15070010002",
+        "name": "存储卡",
+        "count": 4
+      },
+      {
+        "objectId": "15030010001",
+        "name": "军用移动电源",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "exchangeId": "3716040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 90,
+    "outputObjectId": "37160400001",
+    "ammoName": "12.7x55mm PS12",
+    "materials": [
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 7
+      },
+      {
+        "objectId": "15060080008",
+        "name": "清新橘味能量凝胶",
+        "count": 4
+      },
+      {
+        "objectId": "15020050001",
+        "name": "自旋型手锯",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "exchangeId": "3716040000221",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 90,
+    "outputObjectId": "37160400002",
+    "ammoName": "12.7x55mm PD12双头弹",
+    "materials": [
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 3
+      },
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 3
+      },
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "exchangeId": "3717030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37170300001",
+    "ammoName": "7.62x51mm BPZ",
+    "materials": [
+      {
+        "objectId": "15080050026",
+        "name": "三角洲特种部队：黑鹰坠落-战队之刃",
+        "count": 3
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 3
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 2
+      },
+      {
+        "objectId": "15030010007",
+        "name": "DVD光驱",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "exchangeId": "3717040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37170400001",
+    "ammoName": "7.62x51mm M80",
+    "materials": [
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 3
+      },
+      {
+        "objectId": "15080050012",
+        "name": "“起舞的女郎”挂饰",
+        "count": 3
+      },
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 2
+      },
+      {
+        "objectId": "15060080008",
+        "name": "清新橘味能量凝胶",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "exchangeId": "3718030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37180300001",
+    "ammoName": "7.62x54R T46M",
+    "materials": [
+      {
+        "objectId": "15080050026",
+        "name": "三角洲特种部队：黑鹰坠落-战队之刃",
+        "count": 4
+      },
+      {
+        "objectId": "15080050020",
+        "name": "阿萨拉新闻周刊",
+        "count": 2
+      },
+      {
+        "objectId": "15070010002",
+        "name": "存储卡",
+        "count": 8
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "exchangeId": "3718040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37180400001",
+    "ammoName": "7.62x54R LPS",
+    "materials": [
+      {
+        "objectId": "15080050073",
+        "name": "维生素泡腾片",
+        "count": 3
+      },
+      {
+        "objectId": "15080050068",
+        "name": "胶囊咖啡机套组",
+        "count": 2
+      },
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 3
+      },
+      {
+        "objectId": "15020050002",
+        "name": "无线便携电钻",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "exchangeId": "3719000000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 120,
+    "outputObjectId": "37190000001",
+    "ammoName": ".45 ACP RIP",
+    "materials": [
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 3
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 2
+      },
+      {
+        "objectId": "15020040004",
+        "name": "水平仪",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "exchangeId": "3719030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37190300001",
+    "ammoName": ".45 ACP FMJ",
+    "materials": [
+      {
+        "objectId": "15080050017",
+        "name": "阿萨拉特色陶瓷",
+        "count": 2
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 8
+      },
+      {
+        "objectId": "15020040004",
+        "name": "水平仪",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "exchangeId": "3719040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37190400001",
+    "ammoName": ".45 ACP AP",
+    "materials": [
+      {
+        "objectId": "15080050021",
+        "name": "阿萨拉时尚周刊",
+        "count": 2
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 4
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 4
+      },
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "exchangeId": "3720000000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 120,
+    "outputObjectId": "37200000001",
+    "ammoName": "9x19mm RIP",
+    "materials": [
+      {
+        "objectId": "15080040005",
+        "name": "非洲木雕",
+        "count": 2
+      },
+      {
+        "objectId": "15060010007",
+        "name": "医用酒精",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "exchangeId": "3720030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37200300001",
+    "ammoName": "9x19mm AP6.3",
+    "materials": [
+      {
+        "objectId": "15080040004",
+        "name": "残弹挂坠",
+        "count": 4
+      },
+      {
+        "objectId": "15070040002",
+        "name": "资料：商业文件",
+        "count": 4
+      },
+      {
+        "objectId": "15030010001",
+        "name": "军用移动电源",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "exchangeId": "3720040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37200400001",
+    "ammoName": "9x19mm PBP",
+    "materials": [
+      {
+        "objectId": "15080050093",
+        "name": "优秀雇员奖杯",
+        "count": 2
+      },
+      {
+        "objectId": "15080050073",
+        "name": "维生素泡腾片",
+        "count": 3
+      },
+      {
+        "objectId": "15080050016",
+        "name": "阿萨拉特色酒壶",
+        "count": 3
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "exchangeId": "3721000000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 120,
+    "outputObjectId": "37210000001",
+    "ammoName": "5.7x28mm R37.F",
+    "materials": [
+      {
+        "objectId": "15090910017",
+        "name": "私密笔记簿",
+        "count": 4
+      },
+      {
+        "objectId": "15080010003",
+        "name": "非洲鼓",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "exchangeId": "3721030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37210300001",
+    "ammoName": "5.7x28mm L191",
+    "materials": [
+      {
+        "objectId": "15080050019",
+        "name": "酒店宣传海报",
+        "count": 2
+      },
+      {
+        "objectId": "15080040004",
+        "name": "残弹挂坠",
+        "count": 4
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 3
+      },
+      {
+        "objectId": "15030010008",
+        "name": "音频播放器",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "exchangeId": "3721040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37210400001",
+    "ammoName": "5.7x28mm SS193",
+    "materials": [
+      {
+        "objectId": "15080050016",
+        "name": "阿萨拉特色酒壶",
+        "count": 3
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 4
+      },
+      {
+        "objectId": "15020050001",
+        "name": "自旋型手锯",
+        "count": 2
+      },
+      {
+        "objectId": "15020010018",
+        "name": "机械破障锤",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "exchangeId": "3722000000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37220000001",
+    "ammoName": ".357 Magnum 9号霰射\"鼠弹\"",
+    "materials": [
+      {
+        "objectId": "15080040004",
+        "name": "残弹挂坠",
+        "count": 2
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 1
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "exchangeId": "3722030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37220300001",
+    "ammoName": ".357 Magnum JHP",
+    "materials": [
+      {
+        "objectId": "15080010003",
+        "name": "非洲鼓",
+        "count": 2
+      },
+      {
+        "objectId": "15070010002",
+        "name": "存储卡",
+        "count": 6
+      },
+      {
+        "objectId": "15020010034",
+        "name": "低级燃料",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "exchangeId": "3722040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37220400001",
+    "ammoName": ".357 Magnum FMJ",
+    "materials": [
+      {
+        "objectId": "15080050064",
+        "name": "阿萨拉卫队机密档案",
+        "count": 5
+      },
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 2
+      },
+      {
+        "objectId": "15040010014",
+        "name": "阿萨拉风情水壶",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "exchangeId": "3723030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37230300001",
+    "ammoName": ".50 AE JHP",
+    "materials": [
+      {
+        "objectId": "15080050077",
+        "name": "调料套组",
+        "count": 2
+      },
+      {
+        "objectId": "15080050073",
+        "name": "维生素泡腾片",
+        "count": 3
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "exchangeId": "3723040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37230400001",
+    "ammoName": ".50 AE FMJ",
+    "materials": [
+      {
+        "objectId": "15080050068",
+        "name": "胶囊咖啡机套组",
+        "count": 2
+      },
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 3
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 4
+      },
+      {
+        "objectId": "15060080008",
+        "name": "清新橘味能量凝胶",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "exchangeId": "3725000000221",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 80,
+    "outputObjectId": "37250000002",
+    "ammoName": "12 Gauge 独头 RIP",
+    "materials": [
+      {
+        "objectId": "15080050022",
+        "name": "阿萨拉娱乐月刊",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "exchangeId": "3725000000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 80,
+    "outputObjectId": "37250000001",
+    "ammoName": "12 Gauge 8.5毫米鹿弹",
+    "materials": [
+      {
+        "objectId": "15020010008",
+        "name": "原木木板",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "exchangeId": "3725030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 80,
+    "outputObjectId": "37250300001",
+    "ammoName": "12 Gauge 箭形弹",
+    "materials": [
+      {
+        "objectId": "15080040004",
+        "name": "残弹挂坠",
+        "count": 2
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 3
+      },
+      {
+        "objectId": "15020040003",
+        "name": "压力计",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "exchangeId": "3725030000221",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 80,
+    "outputObjectId": "37250300002",
+    "ammoName": "12 Gauge 独头 FTX",
+    "materials": [
+      {
+        "objectId": "15080050019",
+        "name": "酒店宣传海报",
+        "count": 2
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 4
+      },
+      {
+        "objectId": "15030010014",
+        "name": "键盘",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "exchangeId": "3725040000221",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 60,
+    "outputObjectId": "37250400002",
+    "ammoName": "12 Gauge 独头 AP-20",
+    "materials": [
+      {
+        "objectId": "15080050023",
+        "name": "初级子弹生产零件",
+        "count": 4
+      },
+      {
+        "objectId": "15060080011",
+        "name": "可乐",
+        "count": 3
+      },
+      {
+        "objectId": "15020010023",
+        "name": "高精数显卡尺",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "exchangeId": "3725040000321",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37250400003",
+    "ammoName": "12 Gauge 龙息弹",
+    "materials": [
+      {
+        "objectId": "15080050068",
+        "name": "胶囊咖啡机套组",
+        "count": 1
+      },
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 3
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 3
+      },
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "exchangeId": "3726030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37260300001",
+    "ammoName": "4.6x30mm Subsonic SX",
+    "materials": [
+      {
+        "objectId": "15060080011",
+        "name": "可乐",
+        "count": 3
+      },
+      {
+        "objectId": "15040010003",
+        "name": "古老的斯芬克斯像",
+        "count": 3
+      },
+      {
+        "objectId": "15030010008",
+        "name": "音频播放器",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "exchangeId": "3726040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37260400001",
+    "ammoName": "4.6x30mm FMJ SX",
+    "materials": [
+      {
+        "objectId": "15080050068",
+        "name": "胶囊咖啡机套组",
+        "count": 1
+      },
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 1
+      },
+      {
+        "objectId": "15040010014",
+        "name": "阿萨拉风情水壶",
+        "count": 2
+      },
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "exchangeId": "3728030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37280300001",
+    "ammoName": ".300 BLK",
+    "materials": [
+      {
+        "objectId": "15080050016",
+        "name": "阿萨拉特色酒壶",
+        "count": 1
+      },
+      {
+        "objectId": "15080040004",
+        "name": "残弹挂坠",
+        "count": 1
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 2
+      },
+      {
+        "objectId": "15060080011",
+        "name": "可乐",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "exchangeId": "3728040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37280400001",
+    "ammoName": ".300 BLK",
+    "materials": [
+      {
+        "objectId": "15080050093",
+        "name": "优秀雇员奖杯",
+        "count": 1
+      },
+      {
+        "objectId": "15080050015",
+        "name": "阿萨拉特色酒杯",
+        "count": 3
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 1
+      },
+      {
+        "objectId": "15040010014",
+        "name": "阿萨拉风情水壶",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "exchangeId": "3727030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 60,
+    "outputObjectId": "37270300001",
+    "ammoName": "玻纤柳叶箭矢",
+    "materials": [
+      {
+        "objectId": "15080050139",
+        "name": "图腾箭矢",
+        "count": 1
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 2
+      },
+      {
+        "objectId": "15060080001",
+        "name": "苹果",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "exchangeId": "3727040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 60,
+    "outputObjectId": "37270400001",
+    "ammoName": "碳纤维刺骨箭矢",
+    "materials": [
+      {
+        "objectId": "15080050136",
+        "name": "鳄鱼蛋",
+        "count": 2
+      },
+      {
+        "objectId": "15080050127",
+        "name": "生化培养箱",
+        "count": 2
+      },
+      {
+        "objectId": "15080050073",
+        "name": "维生素泡腾片",
+        "count": 1
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "exchangeId": "3729030000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 60,
+    "outputObjectId": "37290300001",
+    "ammoName": "45-70 Govt RN",
+    "materials": [
+      {
+        "objectId": "15080050065",
+        "name": "骨锯",
+        "count": 1
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 1
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "exchangeId": "3729040000121",
+    "department": "战术部门",
+    "mainType": "子弹",
+    "category": "ammo",
+    "outputCount": 60,
+    "outputObjectId": "37290400001",
+    "ammoName": "45-70 Govt FMJ",
+    "materials": [
+      {
+        "objectId": "15080050140",
+        "name": "藏秘筒",
+        "count": 1
+      },
+      {
+        "objectId": "15080050138",
+        "name": "金枝桂冠",
+        "count": 1
+      },
+      {
+        "objectId": "15080050114",
+        "name": "人工膝关节",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "exchangeId": "1101000300121",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010003001-1",
+    "ammoName": "防暴头盔",
+    "materials": [
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "exchangeId": "1101000300221",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010003002-1",
+    "ammoName": "H07 战术头盔",
+    "materials": [
+      {
+        "objectId": "15080050039",
+        "name": "电子温度计",
+        "count": 1
+      },
+      {
+        "objectId": "15080050019",
+        "name": "酒店宣传海报",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "exchangeId": "1101000300321",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010003003-1",
+    "ammoName": "DAS 防弹头盔",
+    "materials": [
+      {
+        "objectId": "15080050077",
+        "name": "调料套组",
+        "count": 1
+      },
+      {
+        "objectId": "15070050003",
+        "name": "情报文件",
+        "count": 1
+      },
+      {
+        "objectId": "15060080011",
+        "name": "可乐",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "exchangeId": "1101000300421",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010003004-1",
+    "ammoName": "MC201 防弹头盔",
+    "materials": [
+      {
+        "objectId": "15080050012",
+        "name": "“起舞的女郎”挂饰",
+        "count": 1
+      },
+      {
+        "objectId": "15060080016",
+        "name": "大豆蛋白粉包",
+        "count": 1
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "exchangeId": "1101000400121",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010004001-1",
+    "ammoName": "D6 战术头盔",
+    "materials": [
+      {
+        "objectId": "15080050106",
+        "name": "便携生存套组",
+        "count": 1
+      },
+      {
+        "objectId": "15060080008",
+        "name": "清新橘味能量凝胶",
+        "count": 1
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 1
+      },
+      {
+        "objectId": "15030010008",
+        "name": "音频播放器",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "exchangeId": "1101000400221",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010004002-1",
+    "ammoName": "MHS 战术头盔",
+    "materials": [
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 1
+      },
+      {
+        "objectId": "15070050003",
+        "name": "情报文件",
+        "count": 2
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 3
+      },
+      {
+        "objectId": "15070010008",
+        "name": "建筑图纸4号",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "exchangeId": "1101000400421",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010004004-1",
+    "ammoName": "GT1 战术头盔",
+    "materials": [
+      {
+        "objectId": "15080050039",
+        "name": "电子温度计",
+        "count": 2
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 2
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "exchangeId": "1101000400321",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010004003-1",
+    "ammoName": "DICH 训练头盔",
+    "materials": [
+      {
+        "objectId": "15080050039",
+        "name": "电子温度计",
+        "count": 1
+      },
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 2
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "exchangeId": "1101000501021",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010005010-1",
+    "ammoName": "GN 久战重型夜视头盔",
+    "materials": [
+      {
+        "objectId": "15080050119",
+        "name": "植物样本",
+        "count": 2
+      },
+      {
+        "objectId": "15080050118",
+        "name": "紫外线灯",
+        "count": 1
+      },
+      {
+        "objectId": "15080050116",
+        "name": "电子显微镜",
+        "count": 3
+      },
+      {
+        "objectId": "15060080011",
+        "name": "可乐",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "exchangeId": "1101000500121",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010005001-1",
+    "ammoName": "Mask-1铁壁头盔",
+    "materials": [
+      {
+        "objectId": "15080050090",
+        "name": "高速固态硬盘",
+        "count": 1
+      },
+      {
+        "objectId": "15080050015",
+        "name": "阿萨拉特色酒杯",
+        "count": 2
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 3
+      },
+      {
+        "objectId": "15060080011",
+        "name": "可乐",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "exchangeId": "1101000500221",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010005002-1",
+    "ammoName": "H09 防暴头盔",
+    "materials": [
+      {
+        "objectId": "15080050115",
+        "name": "体内除颤器",
+        "count": 2
+      },
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 3
+      },
+      {
+        "objectId": "15060080013",
+        "name": "军用罐头",
+        "count": 3
+      },
+      {
+        "objectId": "15070010001",
+        "name": "U盘",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "exchangeId": "1101000500421",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010005004-1",
+    "ammoName": "GN 重型头盔",
+    "materials": [
+      {
+        "objectId": "15080050095",
+        "name": "脑机控制端子",
+        "count": 1
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 2
+      },
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 3
+      },
+      {
+        "objectId": "15040010014",
+        "name": "阿萨拉风情水壶",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "exchangeId": "1101000500321",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010005003-1",
+    "ammoName": "DICH-1战术头盔",
+    "materials": [
+      {
+        "objectId": "15080050094",
+        "name": "赛伊德的手弩",
+        "count": 1
+      },
+      {
+        "objectId": "15080050068",
+        "name": "胶囊咖啡机套组",
+        "count": 1
+      },
+      {
+        "objectId": "15080050064",
+        "name": "阿萨拉卫队机密档案",
+        "count": 3
+      },
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "exchangeId": "1101000500921",
+    "department": "后勤部门",
+    "mainType": "头盔",
+    "category": "helmet",
+    "outputCount": 1,
+    "outputObjectId": "11010005009-1",
+    "ammoName": "GN 重型夜视头盔",
+    "materials": [
+      {
+        "objectId": "15080050114",
+        "name": "人工膝关节",
+        "count": 4
+      },
+      {
+        "objectId": "15080050102",
+        "name": "信号棒",
+        "count": 4
+      },
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 4
+      },
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "exchangeId": "1105000300121",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050003001-1",
+    "ammoName": "制式防弹背心",
+    "materials": [
+      {
+        "objectId": "15090910022",
+        "name": "签章联运单",
+        "count": 1
+      },
+      {
+        "objectId": "15080050076",
+        "name": "糖三角",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "exchangeId": "1105000300221",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050003002-1",
+    "ammoName": "Hvk快拆防弹衣",
+    "materials": [
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 1
+      },
+      {
+        "objectId": "15080050077",
+        "name": "调料套组",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "exchangeId": "1105000300321",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050003003-1",
+    "ammoName": "TG-H防弹衣",
+    "materials": [
+      {
+        "objectId": "15080050012",
+        "name": "“起舞的女郎”挂饰",
+        "count": 2
+      },
+      {
+        "objectId": "15080050076",
+        "name": "糖三角",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "exchangeId": "1105000300421",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050003004-1",
+    "ammoName": "射手战术背心",
+    "materials": [
+      {
+        "objectId": "15020050002",
+        "name": "无线便携电钻",
+        "count": 1
+      },
+      {
+        "objectId": "15070050003",
+        "name": "情报文件",
+        "count": 1
+      },
+      {
+        "objectId": "15070010009",
+        "name": "建筑图纸5号",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "exchangeId": "1105000400721",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050004007-1",
+    "ammoName": "HMP特勤防弹衣",
+    "materials": [
+      {
+        "objectId": "15060080008",
+        "name": "清新橘味能量凝胶",
+        "count": 2
+      },
+      {
+        "objectId": "15020010024",
+        "name": "高出力粉碎钳",
+        "count": 1
+      },
+      {
+        "objectId": "15080050107",
+        "name": "狩猎火柴",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "exchangeId": "1105000400221",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050004002-1",
+    "ammoName": "突击手防弹背心",
+    "materials": [
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 2
+      },
+      {
+        "objectId": "15060080013",
+        "name": "军用罐头",
+        "count": 2
+      },
+      {
+        "objectId": "15070010001",
+        "name": "U盘",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "exchangeId": "1105000400321",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050004003-1",
+    "ammoName": "DT-AVS防弹衣",
+    "materials": [
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 1
+      },
+      {
+        "objectId": "15080050064",
+        "name": "阿萨拉卫队机密档案",
+        "count": 2
+      },
+      {
+        "objectId": "15060080011",
+        "name": "可乐",
+        "count": 5
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "exchangeId": "1105000400421",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050004004-1",
+    "ammoName": "MK-2战术背心",
+    "materials": [
+      {
+        "objectId": "15060080008",
+        "name": "清新橘味能量凝胶",
+        "count": 2
+      },
+      {
+        "objectId": "15060080013",
+        "name": "军用罐头",
+        "count": 6
+      },
+      {
+        "objectId": "15070010001",
+        "name": "U盘",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "exchangeId": "1105000500121",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050005001-1",
+    "ammoName": "精英防弹背心",
+    "materials": [
+      {
+        "objectId": "15080050115",
+        "name": "体内除颤器",
+        "count": 2
+      },
+      {
+        "objectId": "15080050118",
+        "name": "紫外线灯",
+        "count": 1
+      },
+      {
+        "objectId": "15080050092",
+        "name": "卫队金扳指",
+        "count": 2
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "exchangeId": "1105000500221",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050005002-1",
+    "ammoName": "Hvk-2防弹衣",
+    "materials": [
+      {
+        "objectId": "15080050015",
+        "name": "阿萨拉特色酒杯",
+        "count": 4
+      },
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 3
+      },
+      {
+        "objectId": "15040010014",
+        "name": "阿萨拉风情水壶",
+        "count": 1
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "exchangeId": "1105000500321",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050005003-1",
+    "ammoName": "FS复合防弹衣",
+    "materials": [
+      {
+        "objectId": "15080050094",
+        "name": "赛伊德的手弩",
+        "count": 1
+      },
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 5
+      },
+      {
+        "objectId": "15020010024",
+        "name": "高出力粉碎钳",
+        "count": 2
+      },
+      {
+        "objectId": "15040010014",
+        "name": "阿萨拉风情水壶",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "exchangeId": "1105000500421",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050005004-1",
+    "ammoName": "重型突击背心",
+    "materials": [
+      {
+        "objectId": "15080050095",
+        "name": "脑机控制端子",
+        "count": 1
+      },
+      {
+        "objectId": "15080050092",
+        "name": "卫队金扳指",
+        "count": 2
+      },
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 5
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "exchangeId": "1107000200121",
+    "department": "后勤部门",
+    "mainType": "胸挂",
+    "category": "chest",
+    "outputCount": 1,
+    "outputObjectId": "11070002001",
+    "ammoName": "尼龙挎包",
+    "materials": [
+      {
+        "objectId": "15070010005",
+        "name": "建筑图纸1号",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "exchangeId": "1107000200221",
+    "department": "后勤部门",
+    "mainType": "胸挂",
+    "category": "chest",
+    "outputCount": 1,
+    "outputObjectId": "11070002002",
+    "ammoName": "HK3便携胸挂",
+    "materials": [
+      {
+        "objectId": "15070010009",
+        "name": "建筑图纸5号",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "exchangeId": "1107000200321",
+    "department": "后勤部门",
+    "mainType": "胸挂",
+    "category": "chest",
+    "outputCount": 1,
+    "outputObjectId": "11070002003",
+    "ammoName": "D01轻型胸挂",
+    "materials": [
+      {
+        "objectId": "15010010008",
+        "name": "火柴",
+        "count": 1
+      },
+      {
+        "objectId": "15020010026",
+        "name": "波纹软管",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "exchangeId": "1107000200421",
+    "department": "后勤部门",
+    "mainType": "胸挂",
+    "category": "chest",
+    "outputCount": 1,
+    "outputObjectId": "11070002004",
+    "ammoName": "通用战术胸挂",
+    "materials": [
+      {
+        "objectId": "15060010008",
+        "name": "手术剪刀",
+        "count": 2
+      },
+      {
+        "objectId": "15060080002",
+        "name": "酸奶",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "exchangeId": "1107000300121",
+    "department": "后勤部门",
+    "mainType": "胸挂",
+    "category": "chest",
+    "outputCount": 1,
+    "outputObjectId": "11070003001",
+    "ammoName": "简易携行弹挂",
+    "materials": [
+      {
+        "objectId": "15090910022",
+        "name": "签章联运单",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "exchangeId": "1107000300221",
+    "department": "后勤部门",
+    "mainType": "胸挂",
+    "category": "chest",
+    "outputCount": 1,
+    "outputObjectId": "11070003002",
+    "ammoName": "HD3战术胸挂",
+    "materials": [
+      {
+        "objectId": "15040010003",
+        "name": "古老的斯芬克斯像",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "exchangeId": "1107000300321",
+    "department": "后勤部门",
+    "mainType": "胸挂",
+    "category": "chest",
+    "outputCount": 1,
+    "outputObjectId": "11070003003",
+    "ammoName": "DSA战术胸挂",
+    "materials": [
+      {
+        "objectId": "15080040004",
+        "name": "残弹挂坠",
+        "count": 1
+      },
+      {
+        "objectId": "15090010024",
+        "name": "军情照片",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "exchangeId": "1107000300421",
+    "department": "后勤部门",
+    "mainType": "胸挂",
+    "category": "chest",
+    "outputCount": 1,
+    "outputObjectId": "11070003004",
+    "ammoName": "G01战术弹挂",
+    "materials": [
+      {
+        "objectId": "15010010013",
+        "name": "电火机",
+        "count": 1
+      },
+      {
+        "objectId": "15090010026",
+        "name": "人像照片",
+        "count": 1
+      },
+      {
+        "objectId": "15080050056",
+        "name": "资料残页",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "exchangeId": "1108000300121",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080003001",
+    "ammoName": "大型登山包",
+    "materials": [
+      {
+        "objectId": "15080010003",
+        "name": "非洲鼓",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "exchangeId": "1108000300221",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080003002",
+    "ammoName": "3H战术背包",
+    "materials": [
+      {
+        "objectId": "15080050107",
+        "name": "狩猎火柴",
+        "count": 1
+      },
+      {
+        "objectId": "15020010004",
+        "name": "油漆刷",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "exchangeId": "1108000300321",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080003003",
+    "ammoName": "DASH战术背包",
+    "materials": [
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 1
+      },
+      {
+        "objectId": "15030010007",
+        "name": "DVD光驱",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "exchangeId": "1108000300421",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080003004",
+    "ammoName": "GA野战背包",
+    "materials": [
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 1
+      },
+      {
+        "objectId": "15090910022",
+        "name": "签章联运单",
+        "count": 1
+      },
+      {
+        "objectId": "15030010013",
+        "name": "印刷电路板",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "exchangeId": "1108000300521",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080003005",
+    "ammoName": "雨林猎手背包",
+    "materials": [
+      {
+        "objectId": "15080050076",
+        "name": "糖三角",
+        "count": 1
+      },
+      {
+        "objectId": "15080050017",
+        "name": "阿萨拉特色陶瓷",
+        "count": 1
+      },
+      {
+        "objectId": "15030010019",
+        "name": "机械硬盘",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "exchangeId": "1108000400121",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080004001",
+    "ammoName": "MAP侦察背包",
+    "materials": [
+      {
+        "objectId": "15070050003",
+        "name": "情报文件",
+        "count": 2
+      },
+      {
+        "objectId": "15060080011",
+        "name": "可乐",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "exchangeId": "1108000400221",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080004002",
+    "ammoName": "野战徒步背包",
+    "materials": [
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 1
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 2
+      },
+      {
+        "objectId": "15080050077",
+        "name": "调料套组",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "exchangeId": "1108000400321",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080004003",
+    "ammoName": "D2战术登山包",
+    "materials": [
+      {
+        "objectId": "15080050008",
+        "name": "古怪的海盗银币",
+        "count": 3
+      },
+      {
+        "objectId": "15030010007",
+        "name": "DVD光驱",
+        "count": 5
+      },
+      {
+        "objectId": "15040010003",
+        "name": "古老的斯芬克斯像",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "exchangeId": "1108000400421",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080004004",
+    "ammoName": "GT1户外登山包",
+    "materials": [
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 3
+      },
+      {
+        "objectId": "15080050011",
+        "name": "古老的海盗望远镜",
+        "count": 2
+      },
+      {
+        "objectId": "15020010010",
+        "name": "音波测距卷尺",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "exchangeId": "1108000500121",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080005001",
+    "ammoName": "ALS背负系统",
+    "materials": [
+      {
+        "objectId": "15080050101",
+        "name": "固体燃料",
+        "count": 1
+      },
+      {
+        "objectId": "15020050002",
+        "name": "无线便携电钻",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 95,
+    "exchangeId": "1108000500221",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080005002",
+    "ammoName": "HLS-2重型背包",
+    "materials": [
+      {
+        "objectId": "15080050015",
+        "name": "阿萨拉特色酒杯",
+        "count": 1
+      },
+      {
+        "objectId": "15060080008",
+        "name": "清新橘味能量凝胶",
+        "count": 1
+      },
+      {
+        "objectId": "15070010006",
+        "name": "建筑图纸2号",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 96,
+    "exchangeId": "1108000500321",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080005003",
+    "ammoName": "D3战术登山包",
+    "materials": [
+      {
+        "objectId": "15020050001",
+        "name": "自旋型手锯",
+        "count": 1
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 2
+      },
+      {
+        "objectId": "15060080011",
+        "name": "可乐",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "exchangeId": "1108000500421",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080005004",
+    "ammoName": "GT5野战背包",
+    "materials": [
+      {
+        "objectId": "15020010024",
+        "name": "高出力粉碎钳",
+        "count": 3
+      },
+      {
+        "objectId": "15020040002",
+        "name": "芳纶纤维",
+        "count": 1
+      },
+      {
+        "objectId": "15080050073",
+        "name": "维生素泡腾片",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "exchangeId": "1402000000421",
+    "department": "医疗部门",
+    "mainType": "药品",
+    "category": "medical",
+    "outputCount": 1,
+    "outputObjectId": "14020000004",
+    "ammoName": "野战急救包",
+    "materials": [
+      {
+        "objectId": "15080050020",
+        "name": "阿萨拉新闻周刊",
+        "count": 1
+      },
+      {
+        "objectId": "15090910022",
+        "name": "签章联运单",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "exchangeId": "1402000000521",
+    "department": "医疗部门",
+    "mainType": "药品",
+    "category": "medical",
+    "outputCount": 1,
+    "outputObjectId": "14020000005",
+    "ammoName": "户外医疗箱",
+    "materials": [
+      {
+        "objectId": "15080050039",
+        "name": "电子温度计",
+        "count": 1
+      },
+      {
+        "objectId": "15080050076",
+        "name": "糖三角",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 100,
+    "exchangeId": "1405000000321",
+    "department": "医疗部门",
+    "mainType": "药品",
+    "category": "medical",
+    "outputCount": 1,
+    "outputObjectId": "14050000003",
+    "ammoName": "DVE止疼片",
+    "materials": [
+      {
+        "objectId": "15080050074",
+        "name": "英式袋泡茶",
+        "count": 1
+      },
+      {
+        "objectId": "15080050078",
+        "name": "袋装咖啡豆",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "exchangeId": "1403000000221",
+    "department": "医疗部门",
+    "mainType": "药品",
+    "category": "medical",
+    "outputCount": 1,
+    "outputObjectId": "14030000002",
+    "ammoName": "战术快拆手术包",
+    "materials": [
+      {
+        "objectId": "15030010007",
+        "name": "DVD光驱",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "exchangeId": "1403000000321",
+    "department": "医疗部门",
+    "mainType": "药品",
+    "category": "medical",
+    "outputCount": 1,
+    "outputObjectId": "14030000003",
+    "ammoName": "DEK野战手术包",
+    "materials": [
+      {
+        "objectId": "15080050026",
+        "name": "三角洲特种部队：黑鹰坠落-战队之刃",
+        "count": 1
+      },
+      {
+        "objectId": "15030010008",
+        "name": "音频播放器",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "exchangeId": "1406000000521",
+    "department": "医疗部门",
+    "mainType": "药品",
+    "category": "medical",
+    "outputCount": 1,
+    "outputObjectId": "14060000005",
+    "ammoName": "标准头盔维修包",
+    "materials": [
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 1
+      },
+      {
+        "objectId": "15020010034",
+        "name": "低级燃料",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "exchangeId": "1406000000621",
+    "department": "医疗部门",
+    "mainType": "药品",
+    "category": "medical",
+    "outputCount": 1,
+    "outputObjectId": "14060000006",
+    "ammoName": "标准护甲维修包",
+    "materials": [
+      {
+        "objectId": "15060080008",
+        "name": "清新橘味能量凝胶",
+        "count": 1
+      },
+      {
+        "objectId": "15080050023",
+        "name": "初级子弹生产零件",
+        "count": 1
+      },
+      {
+        "objectId": "15080040004",
+        "name": "残弹挂坠",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "exchangeId": "1001000137121",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000024",
+    "ammoName": "PTR-32突击步枪",
+    "materials": [
+      {
+        "objectId": "15080050039",
+        "name": "电子温度计",
+        "count": 1
+      },
+      {
+        "objectId": "15070040002",
+        "name": "资料：商业文件",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "exchangeId": "1001000001421",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000008",
+    "ammoName": "QBZ95-1突击步枪",
+    "materials": [
+      {
+        "objectId": "15060080011",
+        "name": "可乐",
+        "count": 1
+      },
+      {
+        "objectId": "15080050026",
+        "name": "三角洲特种部队：黑鹰坠落-战队之刃",
+        "count": 2
+      },
+      {
+        "objectId": "15060080009",
+        "name": "野外能量棒",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "exchangeId": "1001000028121",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000023",
+    "ammoName": "G3战斗步枪",
+    "materials": [
+      {
+        "objectId": "15030040014",
+        "name": "电子干扰器",
+        "count": 1
+      },
+      {
+        "objectId": "15080050039",
+        "name": "电子温度计",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "exchangeId": "1001000018421",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000017",
+    "ammoName": "SG552突击步枪",
+    "materials": [
+      {
+        "objectId": "15070010001",
+        "name": "U盘",
+        "count": 1
+      },
+      {
+        "objectId": "15070010002",
+        "name": "存储卡",
+        "count": 2
+      },
+      {
+        "objectId": "15080050019",
+        "name": "酒店宣传海报",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 109,
+    "exchangeId": "1001000001221",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000006",
+    "ammoName": "AKM突击步枪",
+    "materials": [
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 2
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 2
+      },
+      {
+        "objectId": "15080050021",
+        "name": "阿萨拉时尚周刊",
+        "count": 1
+      },
+      {
+        "objectId": "15020010034",
+        "name": "低级燃料",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 110,
+    "exchangeId": "1001000152521",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000038",
+    "ammoName": "腾龙突击步枪",
+    "materials": [
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 1
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 1
+      },
+      {
+        "objectId": "15020050001",
+        "name": "自旋型手锯",
+        "count": 1
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 111,
+    "exchangeId": "1001000022821",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000021",
+    "ammoName": "SCAR-H战斗步枪",
+    "materials": [
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 2
+      },
+      {
+        "objectId": "15020010018",
+        "name": "机械破障锤",
+        "count": 1
+      },
+      {
+        "objectId": "15080050074",
+        "name": "英式袋泡茶",
+        "count": 1
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 112,
+    "exchangeId": "1001000022321",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000018",
+    "ammoName": "AK-12突击步枪",
+    "materials": [
+      {
+        "objectId": "15040010014",
+        "name": "阿萨拉风情水壶",
+        "count": 2
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 2
+      },
+      {
+        "objectId": "15080050011",
+        "name": "古老的海盗望远镜",
+        "count": 3
+      },
+      {
+        "objectId": "15070050003",
+        "name": "情报文件",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 113,
+    "exchangeId": "1001000008921",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000015",
+    "ammoName": "AUG突击步枪",
+    "materials": [
+      {
+        "objectId": "15080050064",
+        "name": "阿萨拉卫队机密档案",
+        "count": 3
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 3
+      },
+      {
+        "objectId": "15080050012",
+        "name": "“起舞的女郎”挂饰",
+        "count": 2
+      },
+      {
+        "objectId": "15060080016",
+        "name": "大豆蛋白粉包",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 114,
+    "exchangeId": "1001000197621",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000044",
+    "ammoName": "MCX LT突击步枪",
+    "materials": [
+      {
+        "objectId": "15080050137",
+        "name": "发条八音盒",
+        "count": 2
+      },
+      {
+        "objectId": "15080050139",
+        "name": "图腾箭矢",
+        "count": 2
+      },
+      {
+        "objectId": "15070010002",
+        "name": "存储卡",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 115,
+    "exchangeId": "1001000012221",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000001",
+    "ammoName": "M4A1突击步枪",
+    "materials": [
+      {
+        "objectId": "15060080008",
+        "name": "清新橘味能量凝胶",
+        "count": 3
+      },
+      {
+        "objectId": "15080050021",
+        "name": "阿萨拉时尚周刊",
+        "count": 1
+      },
+      {
+        "objectId": "15060080013",
+        "name": "军用罐头",
+        "count": 6
+      },
+      {
+        "objectId": "15060080016",
+        "name": "大豆蛋白粉包",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 116,
+    "exchangeId": "1002000122421",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18020000009",
+    "ammoName": "勇士冲锋枪",
+    "materials": [
+      {
+        "objectId": "15020010034",
+        "name": "低级燃料",
+        "count": 2
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 117,
+    "exchangeId": "1002000001521",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18020000006",
+    "ammoName": "SMG-45冲锋枪",
+    "materials": [
+      {
+        "objectId": "15060080016",
+        "name": "大豆蛋白粉包",
+        "count": 1
+      },
+      {
+        "objectId": "15030010008",
+        "name": "音频播放器",
+        "count": 2
+      },
+      {
+        "objectId": "15090910022",
+        "name": "签章联运单",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 118,
+    "exchangeId": "1002000000121",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18020000001",
+    "ammoName": "MP5冲锋枪",
+    "materials": [
+      {
+        "objectId": "15030010008",
+        "name": "音频播放器",
+        "count": 2
+      },
+      {
+        "objectId": "15080010004",
+        "name": "太阳碟",
+        "count": 2
+      },
+      {
+        "objectId": "15080040005",
+        "name": "非洲木雕",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 120,
+    "exchangeId": "1002000157221",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18020000011",
+    "ammoName": "QCQ171冲锋枪",
+    "materials": [
+      {
+        "objectId": "15080050103",
+        "name": "燃气喷灯",
+        "count": 1
+      },
+      {
+        "objectId": "15070010002",
+        "name": "存储卡",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 121,
+    "exchangeId": "1002000088421",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18020000008",
+    "ammoName": "SR-3M紧凑突击步枪",
+    "materials": [
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 3
+      },
+      {
+        "objectId": "15060010006",
+        "name": "听诊器",
+        "count": 1
+      },
+      {
+        "objectId": "15080050074",
+        "name": "英式袋泡茶",
+        "count": 1
+      },
+      {
+        "objectId": "15080050008",
+        "name": "古怪的海盗银币",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 122,
+    "exchangeId": "1002000000421",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18020000002",
+    "ammoName": "P90冲锋枪",
+    "materials": [
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 2
+      },
+      {
+        "objectId": "15080050064",
+        "name": "阿萨拉卫队机密档案",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 123,
+    "exchangeId": "1003000097021",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18030000001",
+    "ammoName": "M1014霰弹枪",
+    "materials": [
+      {
+        "objectId": "15080050011",
+        "name": "古老的海盗望远镜",
+        "count": 1
+      },
+      {
+        "objectId": "15080050020",
+        "name": "阿萨拉新闻周刊",
+        "count": 1
+      },
+      {
+        "objectId": "15080040005",
+        "name": "非洲木雕",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 124,
+    "exchangeId": "1003000000221",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18030000002",
+    "ammoName": "S12K霰弹枪",
+    "materials": [
+      {
+        "objectId": "15080050012",
+        "name": "“起舞的女郎”挂饰",
+        "count": 1
+      },
+      {
+        "objectId": "15040010003",
+        "name": "古老的斯芬克斯像",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 125,
+    "exchangeId": "1003000155421",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18030000005",
+    "ammoName": "725双管霰弹枪",
+    "materials": [
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 2
+      },
+      {
+        "objectId": "15080050026",
+        "name": "三角洲特种部队：黑鹰坠落-战队之刃",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 126,
+    "exchangeId": "1003000196221",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18030000006",
+    "ammoName": "FS-12霰弹枪",
+    "materials": [
+      {
+        "objectId": "15080050138",
+        "name": "金枝桂冠",
+        "count": 1
+      },
+      {
+        "objectId": "15080050172",
+        "name": "袖珍录像带",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 127,
+    "exchangeId": "1004000152821",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18040000004",
+    "ammoName": "QJB201轻机枪",
+    "materials": [
+      {
+        "objectId": "15080050109",
+        "name": "轻型户外炉具",
+        "count": 1
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 2
+      },
+      {
+        "objectId": "15080050074",
+        "name": "英式袋泡茶",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 128,
+    "exchangeId": "1004000090021",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18040000001",
+    "ammoName": "PKM通用机枪",
+    "materials": [
+      {
+        "objectId": "15080050092",
+        "name": "卫队金扳指",
+        "count": 1
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 3
+      },
+      {
+        "objectId": "15080050076",
+        "name": "糖三角",
+        "count": 4
+      },
+      {
+        "objectId": "15080050078",
+        "name": "袋装咖啡豆",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 129,
+    "exchangeId": "1004000000621",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18040000002",
+    "ammoName": "M249轻机枪",
+    "materials": [
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 1
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 3
+      },
+      {
+        "objectId": "15060080010",
+        "name": "香喷喷炒面",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 130,
+    "exchangeId": "1005000004321",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18050000006",
+    "ammoName": "SKS射手步枪",
+    "materials": [
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 1
+      },
+      {
+        "objectId": "15080050023",
+        "name": "初级子弹生产零件",
+        "count": 1
+      },
+      {
+        "objectId": "15080050073",
+        "name": "维生素泡腾片",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 131,
+    "exchangeId": "1005000000621",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18050000004",
+    "ammoName": "SVD狙击步枪",
+    "materials": [
+      {
+        "objectId": "15080050064",
+        "name": "阿萨拉卫队机密档案",
+        "count": 3
+      },
+      {
+        "objectId": "15020010024",
+        "name": "高出力粉碎钳",
+        "count": 2
+      },
+      {
+        "objectId": "15020010023",
+        "name": "高精数显卡尺",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 132,
+    "exchangeId": "1005000153521",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18050000031",
+    "ammoName": "PSG-1射手步枪",
+    "materials": [
+      {
+        "objectId": "15080050068",
+        "name": "胶囊咖啡机套组",
+        "count": 2
+      },
+      {
+        "objectId": "15080050016",
+        "name": "阿萨拉特色酒壶",
+        "count": 1
+      },
+      {
+        "objectId": "15080050074",
+        "name": "英式袋泡茶",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 133,
+    "exchangeId": "1005000000721",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18050000005",
+    "ammoName": "M14射手步枪",
+    "materials": [
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 3
+      },
+      {
+        "objectId": "15020050002",
+        "name": "无线便携电钻",
+        "count": 2
+      },
+      {
+        "objectId": "15080050039",
+        "name": "电子温度计",
+        "count": 1
+      },
+      {
+        "objectId": "15080050073",
+        "name": "维生素泡腾片",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 134,
+    "exchangeId": "1006000000121",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18060000007",
+    "ammoName": "SV-98狙击步枪",
+    "materials": [
+      {
+        "objectId": "15080050109",
+        "name": "轻型户外炉具",
+        "count": 1
+      },
+      {
+        "objectId": "15060010006",
+        "name": "听诊器",
+        "count": 1
+      },
+      {
+        "objectId": "15030010008",
+        "name": "音频播放器",
+        "count": 2
+      },
+      {
+        "objectId": "15090910022",
+        "name": "签章联运单",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 135,
+    "exchangeId": "1006000000821",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18060000008",
+    "ammoName": "R93狙击步枪",
+    "materials": [
+      {
+        "objectId": "15080050119",
+        "name": "植物样本",
+        "count": 1
+      },
+      {
+        "objectId": "15070050003",
+        "name": "情报文件",
+        "count": 1
+      },
+      {
+        "objectId": "15080050026",
+        "name": "三角洲特种部队：黑鹰坠落-战队之刃",
+        "count": 2
+      },
+      {
+        "objectId": "15080040005",
+        "name": "非洲木雕",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 136,
+    "exchangeId": "1006000004221",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18060000009",
+    "ammoName": "M700狙击步枪",
+    "materials": [
+      {
+        "objectId": "15080050093",
+        "name": "优秀雇员奖杯",
+        "count": 2
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 2
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 137,
+    "exchangeId": "1015000000121",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18150000001",
+    "ammoName": "复合弓",
+    "materials": [
+      {
+        "objectId": "15080050009",
+        "name": "亮闪闪的海盗金币",
+        "count": 1
+      },
+      {
+        "objectId": "15080050117",
+        "name": "离心机",
+        "count": 1
+      },
+      {
+        "objectId": "15060080010",
+        "name": "香喷喷炒面",
+        "count": 2
+      },
+      {
+        "objectId": "15080050074",
+        "name": "英式袋泡茶",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 145,
+    "exchangeId": "1108000400521",
+    "department": "后勤部门",
+    "mainType": "背包",
+    "category": "backpack",
+    "outputCount": 1,
+    "outputObjectId": "11080004005",
+    "ammoName": "生存战术背包",
+    "materials": [
+      {
+        "objectId": "15080050012",
+        "name": "“起舞的女郎”挂饰",
+        "count": 3
+      },
+      {
+        "objectId": "15080050073",
+        "name": "维生素泡腾片",
+        "count": 2
+      },
+      {
+        "objectId": "15080010004",
+        "name": "太阳碟",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 146,
+    "exchangeId": "1002000197321",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18020000012",
+    "ammoName": "MK4冲锋枪",
+    "materials": [
+      {
+        "objectId": "15080050092",
+        "name": "卫队金扳指",
+        "count": 2
+      },
+      {
+        "objectId": "15080050172",
+        "name": "袖珍录像带",
+        "count": 4
+      },
+      {
+        "objectId": "15080050139",
+        "name": "图腾箭矢",
+        "count": 3
+      },
+      {
+        "objectId": "15060080016",
+        "name": "大豆蛋白粉包",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 147,
+    "exchangeId": "1001000342821",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000049",
+    "ammoName": "RM277突击步枪",
+    "materials": [
+      {
+        "objectId": "15080050180",
+        "name": "飞行员眼镜",
+        "count": 1
+      },
+      {
+        "objectId": "15080050218",
+        "name": "鼻通",
+        "count": 2
+      },
+      {
+        "objectId": "15080050217",
+        "name": "无线耳机",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 148,
+    "exchangeId": "1002000382921",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18020000046",
+    "ammoName": "汤姆逊冲锋枪",
+    "materials": [
+      {
+        "objectId": "15070010001",
+        "name": "U盘",
+        "count": 1
+      },
+      {
+        "objectId": "15070010002",
+        "name": "存储卡",
+        "count": 1
+      },
+      {
+        "objectId": "15030010008",
+        "name": "音频播放器",
+        "count": 1
+      },
+      {
+        "objectId": "15080040005",
+        "name": "非洲木雕",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 149,
+    "exchangeId": "1105000400121",
+    "department": "后勤部门",
+    "mainType": "防弹衣",
+    "category": "armor",
+    "outputCount": 1,
+    "outputObjectId": "11050004001-1",
+    "ammoName": "武士防弹背心",
+    "materials": [
+      {
+        "objectId": "15080050038",
+        "name": "专业声卡",
+        "count": 2
+      },
+      {
+        "objectId": "15070050003",
+        "name": "情报文件",
+        "count": 1
+      },
+      {
+        "objectId": "15080050107",
+        "name": "狩猎火柴",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 150,
+    "exchangeId": "3726040000221",
+    "department": "战术部门",
+    "mainType": "赛季限定子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37260400002",
+    "ammoName": "4.6x30mm FMJ ST",
+    "materials": [
+      {
+        "objectId": "15080050165",
+        "name": "金笔",
+        "count": 2
+      },
+      {
+        "objectId": "15080050139",
+        "name": "图腾箭矢",
+        "count": 3
+      },
+      {
+        "objectId": "15080050119",
+        "name": "植物样本",
+        "count": 3
+      },
+      {
+        "objectId": "15080050077",
+        "name": "调料套组",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 151,
+    "exchangeId": "3726000000221",
+    "department": "战术部门",
+    "mainType": "赛季限定子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37260000002",
+    "ammoName": "4.6x30mm CT",
+    "materials": [
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 2
+      },
+      {
+        "objectId": "15080050219",
+        "name": "爽身粉",
+        "count": 3
+      },
+      {
+        "objectId": "15080050183",
+        "name": "小糖人姜饼人",
+        "count": 3
+      },
+      {
+        "objectId": "15060080008",
+        "name": "清新橘味能量凝胶",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 152,
+    "exchangeId": "3725040000521",
+    "department": "战术部门",
+    "mainType": "赛季限定子弹",
+    "category": "ammo",
+    "outputCount": 60,
+    "outputObjectId": "37250400005",
+    "ammoName": "12 Gauge DART",
+    "materials": [
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 4
+      },
+      {
+        "objectId": "15070010002",
+        "name": "存储卡",
+        "count": 4
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 4
+      },
+      {
+        "objectId": "15080050017",
+        "name": "阿萨拉特色陶瓷",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 188,
+    "exchangeId": "1314000003721",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13140000037",
+    "ammoName": "折叠握把",
+    "materials": [
+      {
+        "objectId": "15080010004",
+        "name": "太阳碟",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 189,
+    "exchangeId": "1314000002521",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13140000025",
+    "ammoName": "VFG骑士前握把",
+    "materials": [
+      {
+        "objectId": "15080050076",
+        "name": "糖三角",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 190,
+    "exchangeId": "1303000012221",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13030000122",
+    "ammoName": "稳定AK后握把",
+    "materials": [
+      {
+        "objectId": "15080050008",
+        "name": "古怪的海盗银币",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 191,
+    "exchangeId": "1303000011721",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13030000117",
+    "ammoName": "实用AK后握把",
+    "materials": [
+      {
+        "objectId": "15080040005",
+        "name": "非洲木雕",
+        "count": 1
+      },
+      {
+        "objectId": "15070010005",
+        "name": "建筑图纸1号",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 192,
+    "exchangeId": "1303000011321",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13030000113",
+    "ammoName": "飓风D-1后握把",
+    "materials": [
+      {
+        "objectId": "15080010004",
+        "name": "太阳碟",
+        "count": 1
+      },
+      {
+        "objectId": "15080050022",
+        "name": "阿萨拉娱乐月刊",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 193,
+    "exchangeId": "1303000012121",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13030000121",
+    "ammoName": "射手AK后握把",
+    "materials": [
+      {
+        "objectId": "15020010007",
+        "name": "电动爆破锤",
+        "count": 1
+      },
+      {
+        "objectId": "15020040003",
+        "name": "压力计",
+        "count": 1
+      },
+      {
+        "objectId": "15090010024",
+        "name": "军情照片",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 194,
+    "exchangeId": "1303000011421",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13030000114",
+    "ammoName": "射手D-2后握把",
+    "materials": [
+      {
+        "objectId": "15040010003",
+        "name": "古老的斯芬克斯像",
+        "count": 1
+      },
+      {
+        "objectId": "15080050022",
+        "name": "阿萨拉娱乐月刊",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 195,
+    "exchangeId": "1313000015821",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13130000158",
+    "ammoName": "钢制膛口制退器",
+    "materials": [
+      {
+        "objectId": "15080050020",
+        "name": "阿萨拉新闻周刊",
+        "count": 1
+      },
+      {
+        "objectId": "15090910022",
+        "name": "签章联运单",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 196,
+    "exchangeId": "1313000015721",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13130000157",
+    "ammoName": "实用消音器",
+    "materials": [
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 197,
+    "exchangeId": "1304000010521",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13040000105",
+    "ammoName": "实用战术枪托",
+    "materials": [
+      {
+        "objectId": "15080040004",
+        "name": "残弹挂坠",
+        "count": 1
+      },
+      {
+        "objectId": "15080010003",
+        "name": "非洲鼓",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 198,
+    "exchangeId": "1304000000921",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13040000009",
+    "ammoName": "核心导轨枪托",
+    "materials": [
+      {
+        "objectId": "15070010006",
+        "name": "建筑图纸2号",
+        "count": 1
+      },
+      {
+        "objectId": "15030010007",
+        "name": "DVD光驱",
+        "count": 1
+      },
+      {
+        "objectId": "15060010001",
+        "name": "盐溶液",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 199,
+    "exchangeId": "1304000010921",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13040000109",
+    "ammoName": "精英轻型枪托",
+    "materials": [
+      {
+        "objectId": "15070010001",
+        "name": "U盘",
+        "count": 1
+      },
+      {
+        "objectId": "15080050019",
+        "name": "酒店宣传海报",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 200,
+    "exchangeId": "1317000000321",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13170000003",
+    "ammoName": "SV98两脚架",
+    "materials": [
+      {
+        "objectId": "15080010004",
+        "name": "太阳碟",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 201,
+    "exchangeId": "1316000000821",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13160000008",
+    "ammoName": "实用枪灯",
+    "materials": [
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 202,
+    "exchangeId": "1317000000521",
+    "department": "战术部门",
+    "mainType": "枪械配件",
+    "category": "attachment",
+    "outputCount": 1,
+    "outputObjectId": "13170000005",
+    "ammoName": "AUG脚架",
+    "materials": [
+      {
+        "objectId": "15080050078",
+        "name": "袋装咖啡豆",
+        "count": 1
+      },
+      {
+        "objectId": "15080050019",
+        "name": "酒店宣传海报",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 227,
+    "exchangeId": "3721030000221",
+    "purchaseLimit": 1,
+    "department": "战术部门",
+    "mainType": "赛季限定子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37210300002",
+    "ammoName": "5.7x28mm HT",
+    "materials": [
+      {
+        "objectId": "15030010008",
+        "name": "音频播放器",
+        "count": 4
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 3
+      },
+      {
+        "objectId": "15080050019",
+        "name": "酒店宣传海报",
+        "count": 2
+      },
+      {
+        "objectId": "15080040004",
+        "name": "残弹挂坠",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "id": 228,
+    "exchangeId": "3721040000221",
+    "purchaseLimit": 1,
+    "department": "战术部门",
+    "mainType": "赛季限定子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37210400002",
+    "ammoName": "5.7x28mm HT+",
+    "materials": [
+      {
+        "objectId": "15040010014",
+        "name": "阿萨拉风情水壶",
+        "count": 4
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 2
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 3
+      },
+      {
+        "objectId": "15020040004",
+        "name": "水平仪",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 229,
+    "exchangeId": "1001000390321",
+    "department": "战斗部门",
+    "mainType": "枪械",
+    "category": "weapon",
+    "outputCount": 1,
+    "outputObjectId": "18010000052",
+    "ammoName": "AN94突击步枪",
+    "purchaseLimit": 1,
+    "materials": [
+      {
+        "objectId": "15080050165",
+        "name": "金笔",
+        "count": 2
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 2
+      },
+      {
+        "objectId": "15080050011",
+        "name": "古老的海盗望远镜",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 230,
+    "exchangeId": "3710040000321",
+    "department": "战术部门",
+    "mainType": "赛季限定子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37100400003",
+    "ammoName": "5.56x45mm CINDER",
+    "purchaseLimit": 1,
+    "materials": [
+      {
+        "objectId": "15080050165",
+        "name": "金笔",
+        "count": 2
+      },
+      {
+        "objectId": "15080050219",
+        "name": "爽身粉",
+        "count": 2
+      },
+      {
+        "objectId": "15080050119",
+        "name": "植物样本",
+        "count": 2
+      },
+      {
+        "objectId": "15030040002",
+        "name": "摄像头",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 231,
+    "exchangeId": "3728040000321",
+    "department": "战术部门",
+    "mainType": "赛季限定子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37280400003",
+    "ammoName": ".300 BLK TIV",
+    "purchaseLimit": 1,
+    "materials": [
+      {
+        "objectId": "15080050168",
+        "name": "军用网络模块",
+        "count": 3
+      },
+      {
+        "objectId": "15080050016",
+        "name": "阿萨拉特色酒壶",
+        "count": 3
+      },
+      {
+        "objectId": "15080040003",
+        "name": "犄角墙饰",
+        "count": 2
+      },
+      {
+        "objectId": "15060010004",
+        "name": "额温枪",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": 232,
+    "exchangeId": "3712040000421",
+    "department": "战术部门",
+    "mainType": "赛季限定子弹",
+    "category": "ammo",
+    "outputCount": 180,
+    "outputObjectId": "37120400004",
+    "ammoName": "5.45x39mm SPALL",
+    "purchaseLimit": 1,
+    "materials": [
+      {
+        "objectId": "15070040001",
+        "name": "资料：设计图纸",
+        "count": 3
+      },
+      {
+        "objectId": "15080040002",
+        "name": "海盗弯刀",
+        "count": 3
+      },
+      {
+        "objectId": "15080050001",
+        "name": "后妃耳环",
+        "count": 3
+      },
+      {
+        "objectId": "15070010002",
+        "name": "存储卡",
+        "count": 2
+      }
+    ]
+  }
+]

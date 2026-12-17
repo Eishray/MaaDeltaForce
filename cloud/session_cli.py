@@ -85,22 +85,24 @@ def cmd_login(args: argparse.Namespace) -> int:
         else:
             print("[Cloud][Login] 提示：请在桌面任务栏找到标题为 'DeltaForce CloudShell [DEV]' 的独立窗口。")
         last_exc: Exception | None = None
-        for attempt in range(1, 6):
+        deadline = time.monotonic() + 90.0
+        attempt = 0
+        while time.monotonic() < deadline:
+            attempt += 1
             try:
-                candidate = connect_page("127.0.0.1", port, timeout=20.0, attempts=1)
-                if wait_document_ready(candidate, timeout=20.0):
+                candidate = connect_page("127.0.0.1", port, timeout=12.0, attempts=1)
+                if wait_document_ready(candidate, timeout=10.0):
                     cdp = candidate
                     break
                 candidate.close()
-                raise RuntimeError("页面在 20 秒内未完成加载")
+                raise RuntimeError("页面尚未完成加载")
             except Exception as exc:
                 last_exc = exc
-                if attempt >= 5:
-                    raise RuntimeError(f"连接登录页面失败（已重试 5 次）: {last_exc}") from exc
-                print(f"[Cloud][Login] 页面连接重试 {attempt}/5: {exc}")
-                time.sleep(1.5)
+                if attempt == 1 or attempt % 3 == 0:
+                    print(f"[Cloud][Login] 页面连接重试 {attempt}: {exc}")
+                time.sleep(2.0)
         if cdp is None:
-            raise RuntimeError("连接登录页面失败")
+            raise RuntimeError(f"连接登录页面失败（90 秒内未就绪）: {last_exc}")
         last_state = ""
 
         def _on_tick(snap: dict[str, Any], state: str) -> None:
@@ -120,6 +122,7 @@ def cmd_login(args: argparse.Namespace) -> int:
             timeout=float(args.timeout),
             poll=2.0,
             on_tick=_on_tick,
+            consider_login_cookie=True,
         )
         if state != "logged_in":
             print("[Cloud][Login] 等待登录超时或未检测到游戏启动入口；请确认已扫码完成登录后重试。")

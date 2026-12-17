@@ -52,15 +52,20 @@ def main() -> int:
     win = MainWindow()
     win.show()
 
+    if not args.screenshot_dir:
+        # 打开软件时先配置四个制造台等级，并按等级选择要制造的物品。
+        QTimer.singleShot(350, win.show_craft_setup_dialog)
+
     if args.screenshot_dir:
         out_dir = Path(args.screenshot_dir).resolve()
         out_dir.mkdir(parents=True, exist_ok=True)
         pages = [
             ("01_dashboard.png", win.dashboard_page),
-            ("02_profit.png", win.profit_page),
-            ("03_queue.png", win.queue_page),
-            ("04_logs.png", win.log_page),
-            ("05_settings.png", win.settings_page),
+            ("02_accounts.png", win.accounts_page),
+            ("03_profit.png", win.profit_page),
+            ("04_queue.png", win.queue_page),
+            ("05_logs.png", win.log_page),
+            ("06_settings.png", win.settings_page),
         ]
         idx = {"i": 0}
 

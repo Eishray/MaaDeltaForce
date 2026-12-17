@@ -7,7 +7,12 @@
         "next": [
             "BlackSiteCraftPageReady",
             "CloudGameLobbyReady",
+            "CloudLoginExpiredStop",
+            "[JumpBack]LauncherAgreementDismiss",
+            "[JumpBack]WeGameFriendAuthDismiss",
+            "[JumpBack]WeGamePrivacyAgreeDismiss",
             "[JumpBack]CloudDisconnectDismiss",
+            "[JumpBack]AntiCheatPrelaunchDismiss",
             "[JumpBack]CtrlWNoticeDismiss",
             "[JumpBack]PopupDismissObservationNotice",
             "[JumpBack]HubPressTabToLobby",

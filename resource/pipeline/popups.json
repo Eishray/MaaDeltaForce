@@ -1,4 +1,117 @@
 {
+    "LauncherAgreementDismiss": {
+        "recognition": "OCR",
+        "expected": "请阅读协议|同意并勾选后启动",
+        "roi": [
+            480,
+            580,
+            340,
+            75
+        ],
+        "action": "Custom",
+        "custom_action": "LauncherAgreementAction",
+        "post_delay": 1500
+    },
+    "WeGameFriendAuthDismiss": {
+        "recognition": "OCR",
+        "expected": "授权三角洲行动使用QQ好友关系",
+        "roi": [
+            450,
+            290,
+            440,
+            60
+        ],
+        "action": "Click",
+        "target": [
+            647,
+            404
+        ],
+        "post_delay": 1500
+    },
+    "WeGamePrivacyTitle": {
+        "recognition": "OCR",
+        "expected": "个人信息保护指引",
+        "roi": [
+            430,
+            220,
+            400,
+            45
+        ],
+        "action": "DoNothing"
+    },
+    "WeGamePrivacyAgreeBtn": {
+        "recognition": "OCR",
+        "expected": "同\\s*意|同意",
+        "roi": [
+            460,
+            445,
+            160,
+            55
+        ],
+        "action": "DoNothing"
+    },
+    "WeGamePrivacyAgreeDismiss": {
+        "recognition": "OCR",
+        "expected": "个人信息保护指引",
+        "roi": [
+            430,
+            220,
+            400,
+            45
+        ],
+        "action": "Click",
+        "target": [
+            523,
+            474
+        ],
+        "post_delay": 1500
+    },
+    "CloudLoginExpiredStop": {
+        "recognition": "OCR",
+        "expected": "登录态失效",
+        "roi": [
+            430,
+            270,
+            420,
+            90
+        ],
+        "action": "Custom",
+        "custom_action": "LoginExpiredStopAction",
+        "pre_delay": 50,
+        "post_delay": 100
+    },
+    "AntiCheatPrelaunchTitle": {
+        "recognition": "OCR",
+        "expected": "反作弊预启动模式",
+        "roi": [
+            300,
+            170,
+            440,
+            55
+        ],
+        "action": "DoNothing"
+    },
+    "AntiCheatPrelaunchCancelBtn": {
+        "recognition": "OCR",
+        "expected": "取消",
+        "roi": [
+            420,
+            440,
+            230,
+            55
+        ],
+        "action": "DoNothing"
+    },
+    "AntiCheatPrelaunchDismiss": {
+        "recognition": "And",
+        "all_of": [
+            "AntiCheatPrelaunchTitle",
+            "AntiCheatPrelaunchCancelBtn"
+        ],
+        "box_index": 1,
+        "action": "Click",
+        "post_delay": 1500
+    },
     "PopupEventContinueOCR": {
         "recognition": "OCR",
         "expected": "继续",

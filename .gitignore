@@ -17,6 +17,8 @@ cloud-shell/debug/
 config/gui_settings.json
 config/stash_alert.json
 config/bench_state.json
+config/bench_levels.json
+config/accounts.json
 config/profit_plan.json
 
 # GitHub Actions / cloud run artifacts (may contain login cookies)

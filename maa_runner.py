@@ -4,6 +4,7 @@ import argparse
 import ctypes
 from ctypes import wintypes
 import json
+import os
 import re
 import signal
 import subprocess
@@ -26,7 +27,13 @@ from maa.resource import Resource
 from maa.tasker import Tasker
 from maa.toolkit import Toolkit
 
-from agent.actions import BlackSiteCraftOrchestrator, BlackSiteFetchProfitsAction
+from agent.actions import (
+    BlackSiteCraftOrchestrator,
+    BlackSiteFetchProfitsAction,
+    LauncherAgreementAction,
+    LoginExpiredStopAction,
+)
+from agent.ammo_exchange_action import AmmoExchangeOrchestrator
 from cdp_controller import CdpCloudController
 
 
@@ -341,6 +348,7 @@ def main() -> int:
     parser.add_argument("--profit", action="store_true", help="开启联机每小时最高利润方案（自动拉取 moligod 实时行情）")
     parser.add_argument("--level", default="all", help="联机收益折算的制造台等级: all / 1 / 2 / 3 (默认: all)")
     parser.add_argument("--sync-user-config", action="store_true", help="配合 BlackSiteFetchProfitsEntry 将 Top1 同步写入 user_config.yaml")
+    parser.add_argument("--ammo-plan", default="", help="待执行的军需处子弹兑换清单 JSON 路径")
     parser.add_argument("--dry-run", action="store_true", help="仅识别状态，不执行点击与制造")
     parser.add_argument("--loop", action="store_true", help="持续循环挂机模式（含后台保活）")
     parser.add_argument("--keepalive", type=int, default=180, help="云游戏保活间隔秒数 (默认: 180)")
@@ -378,7 +386,10 @@ def main() -> int:
     orchestrator = BlackSiteCraftOrchestrator()
     resource = Resource()
     resource.register_custom_action("BlackSiteFetchProfitsAction", BlackSiteFetchProfitsAction())
+    resource.register_custom_action("LoginExpiredStopAction", LoginExpiredStopAction())
+    resource.register_custom_action("LauncherAgreementAction", LauncherAgreementAction())
     resource.register_custom_action("BlackSiteCraftOrchestrator", orchestrator)
+    resource.register_custom_action("AmmoExchangeOrchestrator", AmmoExchangeOrchestrator())
 
     print(f"[Runner][{args.env.upper()}] 日志目录: {log_dir} | save_draw={save_draw}")
     print(f"[Runner][{args.env.upper()}] 加载资源包: {RESOURCE_DIR}")
@@ -453,6 +464,10 @@ def main() -> int:
                     "sync_user_config": bool(args.sync_user_config),
                 }
             }
+        elif args.task == "AmmoExchangeEntry":
+            override[args.task] = {
+                "custom_action_param": {"plan_file": str(args.ammo_plan or "")}
+            }
         elif is_craft_task:
             cap_param: dict[str, Any] = {
                 "dry_run": bool(args.dry_run or bool(args.test_image)),
@@ -462,6 +477,7 @@ def main() -> int:
                 "profit_level": args.level,
                 "profit_top_n": 5,
                 "profit_min_hourly": 0,
+                "notify_account_name": os.environ.get("DF_ACCOUNT_NAME", ""),
                 "keepalive_interval": int(args.keepalive),
                 "cycle_idx": int(cycle_idx),
                 "runner_handles_shell_sleep": runner_managed_cloud_loop,

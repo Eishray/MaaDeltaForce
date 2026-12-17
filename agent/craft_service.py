@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -12,7 +13,8 @@ from ruamel.yaml.comments import CommentedSeq
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = PROJECT_ROOT / "config.yaml"
-USER_CONFIG_PATH = PROJECT_ROOT / "user_config.yaml"
+_user_config_override = (os.environ.get("DF_USER_CONFIG") or "").strip()
+USER_CONFIG_PATH = Path(_user_config_override).expanduser().resolve() if _user_config_override else PROJECT_ROOT / "user_config.yaml"
 
 DEPARTMENTS = ("tech", "work", "medical", "armor")
 DEPARTMENT_LABELS = {

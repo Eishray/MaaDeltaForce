@@ -15,6 +15,8 @@ from maa.context import Context
 from maa.custom_action import CustomAction
 from rapidfuzz import fuzz
 
+from agent.bench_levels import load_bench_levels, save_detected_bench_levels
+from agent.craft_catalog import items_for_level, load_craft_catalog
 from agent.craft_service import (
     DEPARTMENTS,
     DEPARTMENT_LABELS,
@@ -41,6 +43,29 @@ from agent.profit_service import (
 
 class SecurityVerifyRequiredError(RuntimeError):
     """交易处购买触发账号安全验证（如 G.T.I. SECURITY 扫码解锁），需立即中止本轮避免加重风控。"""
+
+
+class LoginExpiredStopAction(CustomAction):
+    """检测到云游戏「登录态失效」弹窗时立即中止任务，交给上层标记需重新扫码。"""
+
+    def run(self, context: Context, argv: CustomAction.RunArg) -> CustomAction.RunResult:
+        print("[Cloud] 检测到登录态失效弹窗，停止当前任务；请重新扫码登录")
+        return CustomAction.RunResult(success=False)
+
+
+class LauncherAgreementAction(CustomAction):
+    """启动器要求勾选协议时，勾选“我已知晓同意以上所有内容”并点击启动。"""
+
+    def run(self, context: Context, argv: CustomAction.RunArg) -> CustomAction.RunResult:
+        print("[Cloud] 检测到启动器协议未勾选，自动勾选全部协议并启动...")
+        for x, y, delay in ((930, 578, 500), (1024, 625, 1200)):
+            context.run_action(
+                "BlackSiteClickAt",
+                pipeline_override={
+                    "BlackSiteClickAt": {"target": [int(x), int(y)], "post_delay": int(delay)}
+                },
+            )
+        return CustomAction.RunResult(success=True)
 
 
 class BlackSiteFetchProfitsAction(CustomAction):
@@ -148,8 +173,57 @@ class BlackSiteCraftOrchestrator(CustomAction):
     def _press_esc(self, context: Context) -> None:
         context.run_action("BlackSitePressEsc")
 
+    def _is_lobby_home(self, context: Context, image: np.ndarray) -> bool:
+        reco = context.run_recognition("GameLobbyHomeReady", image)
+        return bool(reco and reco.hit)
+
+    def _return_to_lobby_by_esc(self, context: Context, max_steps: int = 8) -> bool:
+        """每按一次 Esc 重新截图检查，直到回到 2D 大厅首页（底部显示行前备战）。"""
+        for _ in range(max_steps):
+            if context.tasker.stopping:
+                return False
+            image = self._grab_image(context)
+            if self._is_lobby_home(context, image):
+                print("[MaaCraft] 已按 Esc 逐步返回大厅首页")
+                return True
+            self._press_esc(context)
+            time.sleep(0.4)
+        image = self._grab_image(context)
+        return self._is_lobby_home(context, image)
+
     def _press_space(self, context: Context) -> None:
         context.run_action("BlackSitePressSpace")
+
+    def _detect_bench_levels(self, context: Context, image: np.ndarray) -> dict[str, int]:
+        """从特勤处主页面顶部四个制造台卡片自动识别 Lv.x，并写入配置文件。"""
+        nodes = {
+            "tech": "BlackSiteBenchLevelTech",
+            "work": "BlackSiteBenchLevelWork",
+            "medical": "BlackSiteBenchLevelMedical",
+            "armor": "BlackSiteBenchLevelArmor",
+        }
+        detected: dict[str, int] = {}
+        for dep, node in nodes.items():
+            reco = context.run_recognition(node, image)
+            if not reco or not reco.hit:
+                continue
+            for res in reco.all_results or []:
+                text = normalize_ocr_text(getattr(res, "text", ""))
+                match = re.search(r"Lv\s*\.?\s*(\d)", text, re.IGNORECASE)
+                if match:
+                    detected[dep] = max(1, min(3, int(match.group(1))))
+                    break
+        if detected:
+            merged = load_bench_levels()
+            merged.update(detected)
+            saved = save_detected_bench_levels(merged, source="auto")
+            summary = " | ".join(
+                f"{DEPARTMENT_LABELS[dep]}=Lv.{saved.get(dep, 1)}" for dep in DEPARTMENTS
+            )
+            print(f"[BenchLevels] 自动识别制造台等级: {summary}")
+            return saved
+        print("[BenchLevels] 未识别到制造台等级，沿用上次保存的等级")
+        return load_bench_levels()
 
     # ---------- 识别辅助 ----------
 
@@ -256,6 +330,7 @@ class BlackSiteCraftOrchestrator(CustomAction):
         - 生产 / 开始生产 -> 直接点击开始制造
         """
         img = self._grab_image(context)
+        self._last_skip_reason = ""
         btn_text, btn_center, hint_text = self._read_action_button_and_hint(context, img)
         click_xy = btn_center or (1120, 633)
         print(f"[MaaCraft] {target} 详情按钮={btn_text!r} | 提示={hint_text!r}")
@@ -306,6 +381,25 @@ class BlackSiteCraftOrchestrator(CustomAction):
                 if sec_hint:
                     raise SecurityVerifyRequiredError(sec_hint)
 
+                # 价格变动提醒弹窗实际上仍要再次点击底部“购买”按钮才能成交
+                price_change = context.run_recognition("AmmoShopPriceChangeTitle", img)
+                if price_change and price_change.hit:
+                    price_reco2 = context.run_recognition("BlackSiteScanPrice", img)
+                    price2 = None
+                    price2_xy = (640, 502)
+                    if price_reco2 and price_reco2.best_result is not None:
+                        price2 = parse_price(getattr(price_reco2.best_result, "text", ""))
+                        box2 = getattr(price_reco2.best_result, "box", None)
+                        if isinstance(box2, (list, tuple)) and len(box2) >= 4:
+                            price2_xy = (int(box2[0] + box2[2] // 2), int(box2[1] + box2[3] // 2))
+                    if price2 is not None and price2 > 0:
+                        print(f"[MaaCraft] 检测到价格变动提醒，新总价 {price2:,}，再次点击购买...")
+                        self._click(context, price2_xy[0], price2_xy[1], post_delay_ms=2500)
+                        img = self._grab_image(context)
+                        sec_hint = self._check_security_verify(context, img)
+                        if sec_hint:
+                            raise SecurityVerifyRequiredError(sec_hint)
+
                 # 处理交易行价格波动导致的购买失败确认弹窗（点掉后继续下一轮补齐重试）
                 dismissed_confirm = self._dismiss_popup_confirm(context, img)
                 if dismissed_confirm:
@@ -352,6 +446,8 @@ class BlackSiteCraftOrchestrator(CustomAction):
                 consume_queue_item(dep)
             return True
 
+        if "占用中" in btn_text:
+            self._last_skip_reason = "occupied"
         print(f"[MaaCraft] {target} 当前按钮状态无法直接生产 ({btn_text!r})，跳过")
         return False
 
@@ -487,16 +583,40 @@ class BlackSiteCraftOrchestrator(CustomAction):
         profit_top_n: int,
         profit_min_hourly: float,
         profit_exclude: list[str],
+        bench_levels: dict[str, int] | None = None,
     ) -> tuple[dict[str, list[tuple[str | None, str, str]]], bool]:
         """
         返回 ({dep: [(category_or_None, target_name, meta_desc), ...]}, consume_user_config)。
+        已知自动识别的制造台等级时，只保留该等级已解锁的候选；没有可用候选时按等级自动选一个。
         """
+        levels = dict(bench_levels or {})
+        catalog = load_craft_catalog()
+
+        def _allowed(dep: str) -> list[dict[str, Any]]:
+            try:
+                lvl = int(levels.get(dep) or 0)
+            except (TypeError, ValueError):
+                lvl = 0
+            if lvl <= 0:
+                return []
+            return items_for_level(catalog, dep, lvl)
+
+        def _auto_candidate(dep: str, allowed: list[dict[str, Any]]) -> tuple[str | None, str, str] | None:
+            if not allowed:
+                return None
+            top = allowed[0]
+            dep_catalog = self.static_cfg["departments"].get(dep) or {}
+            cat = next((c for c, items in dep_catalog.items() if top["name"] in items), None)
+            meta = f"+{round(float(top.get('profit_per_hour') or 0)):,}/h 自动Lv.{levels.get(dep)}"
+            return cat, str(top["name"]), meta
+
         if use_profit_plan:
             plan = None
             if refresh_profit:
                 try:
                     plan = fetch_best_hourly_plan(
                         level=profit_level,
+                        department_levels=levels or None,
                         top_n=profit_top_n,
                         min_hourly_profit=profit_min_hourly,
                         exclude=profit_exclude,
@@ -515,11 +635,30 @@ class BlackSiteCraftOrchestrator(CustomAction):
                 deps_plan = plan.get("departments") or {}
                 for dep in DEPARTMENTS:
                     dep_catalog = self.static_cfg["departments"].get(dep) or {}
+                    allowed = _allowed(dep)
+                    dep_level = int(levels.get(dep) or 0)
+                    raw_candidates: list[tuple[str | None, str, str]] = []
                     for cand in deps_plan.get(dep) or []:
                         name = str(cand["game_name"])
+                        if dep_level:
+                            try:
+                                req_level = int(cand.get("required_level") or 0)
+                            except (TypeError, ValueError):
+                                req_level = 0
+                            if req_level and req_level > dep_level:
+                                continue
                         cat = next((c for c, items in dep_catalog.items() if name in items), None)
                         meta = f"+{round(cand['profit_per_hour']):,}/h"
-                        result[dep].append((cat, name, meta))
+                        raw_candidates.append((cat, name, meta))
+                    if not raw_candidates and allowed:
+                        auto = _auto_candidate(dep, allowed)
+                        if auto is not None:
+                            raw_candidates.append(auto)
+                            print(
+                                f"[BenchLevels] {DEPARTMENT_LABELS[dep]} Lv.{levels.get(dep)} "
+                                f"利润候选均不可用，自动改用 {auto[1]} ({auto[2]})"
+                            )
+                    result[dep] = raw_candidates
                 return result, False
 
             print("[MaaCraft] 无可用联机收益方案，回退到 user_config.yaml 队列")
@@ -528,7 +667,20 @@ class BlackSiteCraftOrchestrator(CustomAction):
         wait_list = resolve_wait_list(self.static_cfg, user_cfg)
         result = {dep: [] for dep in DEPARTMENTS}
         for dep, entry in wait_list.items():
-            if entry is not None:
+            allowed = _allowed(dep)
+            if allowed:
+                allowed_names = {str(item["name"]) for item in allowed}
+                if entry is not None and entry[1] in allowed_names:
+                    result[dep].append((entry[0], entry[1], "user_config"))
+                elif entry is not None:
+                    auto = _auto_candidate(dep, allowed)
+                    if auto is not None:
+                        result[dep].append(auto)
+                        print(
+                            f"[BenchLevels] {DEPARTMENT_LABELS[dep]} Lv.{levels.get(dep)}："
+                            f"队列物品 {entry[1]} 当前不可用，自动改用 {auto[1]} ({auto[2]})"
+                        )
+            elif entry is not None:
                 result[dep].append((entry[0], entry[1], "user_config"))
         return result, True
 
@@ -678,9 +830,15 @@ class BlackSiteCraftOrchestrator(CustomAction):
         print(f"[MaaCraft] ⚠️ 多次点击仍未能进入 {label} 列表页{diag_info}")
         return False
 
-    def _notify_stash_full(self, dep: str, reason: str, webhook_url: str = "") -> None:
+    def _notify_stash_full(
+        self, dep: str, reason: str, webhook_url: str = "", account_name: str = ""
+    ) -> None:
         label = DEPARTMENT_LABELS[dep]
-        msg = f"[特勤处满仓告警] {label}({dep}) 产物无法领取（{reason}），已跳过该部门，其余部门继续运行，请上线清理仓库。"
+        account_label = account_name or "未指定账号"
+        msg = (
+            f"[特勤处满仓告警] 账号：{account_label}；{label}({dep}) 产物无法领取"
+            f"（{reason}），已跳过该部门，其余部门继续运行，请上线清理仓库。"
+        )
         print(f"[MaaCraft] ⚠️ {msg}")
 
         # 1. 本地蜂鸣提醒（非阻塞，失败忽略）
@@ -705,6 +863,7 @@ class BlackSiteCraftOrchestrator(CustomAction):
             blocked = existing.get("blocked_departments") if isinstance(existing.get("blocked_departments"), dict) else {}
             blocked[dep] = {
                 "label": label,
+                "account": account_name,
                 "reason": reason,
                 "detected_at": datetime.now().astimezone().isoformat(timespec="seconds"),
             }
@@ -733,7 +892,12 @@ class BlackSiteCraftOrchestrator(CustomAction):
                         "msgtype": "text",
                         "title": "三角洲特勤处满仓提醒",
                         "content": {"text": msg},
-                        "text": {"content": msg},
+                        "text": {
+                            "content": msg,
+                            "mentioned_list": ["@all"],
+                            "mentioned_mobile_list": ["@all"],
+                        },
+                        "at": {"isAtAll": True},
                     },
                     ensure_ascii=False,
                 ).encode("utf-8")
@@ -767,7 +931,12 @@ class BlackSiteCraftOrchestrator(CustomAction):
             pass
 
     def _claim_completed_department(
-        self, context: Context, dep: str, click_pt: list[int], webhook_url: str = ""
+        self,
+        context: Context,
+        dep: str,
+        click_pt: list[int],
+        webhook_url: str = "",
+        account_name: str = "",
     ) -> tuple[bool, str]:
         """
         安全领取已完成部门产物，带瞬时顶部 Toast 检测与主界面状态双保险复核：
@@ -783,7 +952,9 @@ class BlackSiteCraftOrchestrator(CustomAction):
         img_fast = self._grab_image(context)
         full_hint = self._check_stash_full(context, img_fast)
         if full_hint:
-            self._notify_stash_full(dep, full_hint, webhook_url=webhook_url)
+            self._notify_stash_full(
+                dep, full_hint, webhook_url=webhook_url, account_name=account_name
+            )
             return False, full_hint
 
         # 若仍留在主页面再快速补查一帧（防止网络延迟导致 Toast 稍晚弹出）
@@ -792,7 +963,9 @@ class BlackSiteCraftOrchestrator(CustomAction):
             img_mid = self._grab_image(context)
             full_hint = self._check_stash_full(context, img_mid)
             if full_hint:
-                self._notify_stash_full(dep, full_hint, webhook_url=webhook_url)
+                self._notify_stash_full(
+                    dep, full_hint, webhook_url=webhook_url, account_name=account_name
+                )
                 return False, full_hint
             img_after_click = img_mid
         else:
@@ -817,7 +990,9 @@ class BlackSiteCraftOrchestrator(CustomAction):
             return True, ""
 
         reason = full_hint or f"领取后仍未变为空闲（{raw_info}，疑似仓库空间不足）"
-        self._notify_stash_full(dep, reason, webhook_url=webhook_url)
+        self._notify_stash_full(
+            dep, reason, webhook_url=webhook_url, account_name=account_name
+        )
         return False, reason
 
     def _save_bench_state(
@@ -880,15 +1055,9 @@ class BlackSiteCraftOrchestrator(CustomAction):
 
         user_cfg = load_user_config()
         webhook_url = str(params.get("notify_webhook_url") or user_cfg.get("notify_webhook_url") or "").strip()
-
-        candidates_map, consume_config = self._resolve_department_candidates(
-            use_profit_plan=use_profit_plan,
-            refresh_profit=refresh_profit,
-            profit_level=profit_level,
-            profit_top_n=profit_top_n,
-            profit_min_hourly=profit_min_hourly,
-            profit_exclude=profit_exclude,
-        )
+        account_name = str(
+            params.get("notify_account_name") or os.environ.get("DF_ACCOUNT_NAME") or ""
+        ).strip()
 
         img = self._grab_image(context)
         if not self._is_on_craft_page(context, img):
@@ -902,7 +1071,26 @@ class BlackSiteCraftOrchestrator(CustomAction):
             context.run_task("EnterBlackSiteEntry")
             img = self._grab_image(context)
             if not self._is_on_craft_page(context, img):
+                print(
+                    "[MaaCraft] EnterBlackSiteEntry 未进入制造页，"
+                    "改为每按一次 Esc 截图检查，直到回到 2D 大厅首页后重试..."
+                )
+                if self._return_to_lobby_by_esc(context):
+                    context.run_task("EnterBlackSiteEntry")
+                    img = self._grab_image(context)
+            if not self._is_on_craft_page(context, img):
                 raise RuntimeError("无法进入特勤处制造主页面，请检查游戏画面")
+
+        bench_levels = self._detect_bench_levels(context, img)
+        candidates_map, consume_config = self._resolve_department_candidates(
+            use_profit_plan=use_profit_plan,
+            refresh_profit=refresh_profit,
+            profit_level=profit_level,
+            profit_top_n=profit_top_n,
+            profit_min_hourly=profit_min_hourly,
+            profit_exclude=profit_exclude,
+            bench_levels=bench_levels,
+        )
 
         status = self._scan_all_departments(context, img)
         scan_ts = time.time()
@@ -950,7 +1138,13 @@ class BlackSiteCraftOrchestrator(CustomAction):
                 break
 
             if state == -1:
-                claimed_ok, _ = self._claim_completed_department(context, dep, click_pt, webhook_url=webhook_url)
+                claimed_ok, _ = self._claim_completed_department(
+                    context,
+                    dep,
+                    click_pt,
+                    webhook_url=webhook_url,
+                    account_name=account_name,
+                )
                 if claimed_ok:
                     state = -2
                     live_status[dep] = (-2, "claimed")
@@ -1015,6 +1209,12 @@ class BlackSiteCraftOrchestrator(CustomAction):
                                 f"剩余 {c_state // 3600}:{(c_state % 3600) // 60:02d}:{c_state % 60:02d}"
                                 f"（已开工 {target}）"
                             )
+                        break
+                    if getattr(self, "_last_skip_reason", "") == "occupied":
+                        print(
+                            f"[MaaCraft] {DEPARTMENT_LABELS[dep]} 制造台显示占用中，"
+                            "跳过本次制造的剩余候选"
+                        )
                         break
                     print(f"[MaaCraft] 候选 #{rank} ({target}) 未成功，自动顺延下一候选...")
                 if not crafted_ok:

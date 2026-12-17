@@ -310,6 +310,23 @@ def wait_document_ready(cdp: CdpConnection, timeout: float = 30.0, poll: float =
     return False
 
 
+def has_login_cookie(cdp: CdpConnection) -> bool:
+    """检测 START 域名下是否已经有账号级 Cookie；扫码成功后页面可能直接进游戏流，导致正文为空。"""
+    try:
+        result = cdp.call("Network.getAllCookies")
+    except Exception:
+        return False
+    for cookie in result.get("cookies") or []:
+        if not isinstance(cookie, dict):
+            continue
+        name = str(cookie.get("name") or "")
+        domain = str(cookie.get("domain") or "")
+        value = str(cookie.get("value") or "")
+        if name == "start_uid" and "start.qq.com" in domain and value:
+            return True
+    return False
+
+
 def wait_page_state(
     cdp: CdpConnection,
     *,
@@ -317,6 +334,7 @@ def wait_page_state(
     timeout: float = 90.0,
     poll: float = 2.0,
     on_tick: Callable[[dict[str, Any], str], None] | None = None,
+    consider_login_cookie: bool = False,
 ) -> tuple[str, dict[str, Any]]:
     wanted_set = set(wanted)
     deadline = time.monotonic() + float(timeout)
@@ -326,6 +344,13 @@ def wait_page_state(
         try:
             snap = page_snapshot(cdp)
             state = classify_page_state(snap.get("text", ""), snap.get("href", ""), snap.get("title", ""))
+            if (
+                consider_login_cookie
+                and "logged_in" in wanted_set
+                and state not in wanted_set
+                and has_login_cookie(cdp)
+            ):
+                state = "logged_in"
         except Exception:
             state = "unknown"
         if on_tick is not None:

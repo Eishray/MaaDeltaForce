@@ -254,16 +254,40 @@ def wait_initial_login_state(cdp: Any, *, timeout: float = 45.0, poll: float = 2
     return state, snap
 
 
-def build_task_steps(mode: str, level: str) -> list[TaskStep]:
-    profit_args = ["--profit", "--level", str(level)]
-    if mode == "run":
-        return [TaskStep(name="profit-craft", task="BlackSiteProfitCraftEntry", extra_args=profit_args)]
-    if mode == "dry-run":
-        return [
-            TaskStep(name="enter-blacksite", task="EnterBlackSiteEntry"),
-            TaskStep(name="profit-dry-run", task="BlackSiteProfitCraftEntry", extra_args=profit_args + ["--dry-run"]),
-        ]
-    return []
+def build_task_steps(
+    mode: str, level: str, plan_mode: str = "profit", ammo_plan: str = ""
+) -> list[TaskStep]:
+    steps: list[TaskStep]
+    if plan_mode == "queue":
+        if mode == "run":
+            steps = [TaskStep(name="queue-craft", task="BlackSiteAutoCraftEntry")]
+        elif mode == "dry-run":
+            steps = [
+                TaskStep(name="enter-blacksite", task="EnterBlackSiteEntry"),
+                TaskStep(name="queue-dry-run", task="BlackSiteAutoCraftEntry", extra_args=["--dry-run"]),
+            ]
+        else:
+            steps = []
+    else:
+        profit_args = ["--profit", "--level", str(level)]
+        if mode == "run":
+            steps = [TaskStep(name="profit-craft", task="BlackSiteProfitCraftEntry", extra_args=profit_args)]
+        elif mode == "dry-run":
+            steps = [
+                TaskStep(name="enter-blacksite", task="EnterBlackSiteEntry"),
+                TaskStep(name="profit-dry-run", task="BlackSiteProfitCraftEntry", extra_args=profit_args + ["--dry-run"]),
+            ]
+        else:
+            steps = []
+    if mode == "run" and ammo_plan and steps:
+        steps.append(
+            TaskStep(
+                name="ammo-exchange",
+                task="AmmoExchangeEntry",
+                extra_args=["--ammo-plan", str(ammo_plan)],
+            )
+        )
+    return steps
 
 
 def build_maa_command(python: str, port: int, step: TaskStep) -> list[str]:
@@ -424,7 +448,16 @@ def run_task_step(
     return int(rc)
 
 
-RE_LOGIN_HINTS = ("扫码登录", "CloudStartLoginRequired", "尚未登录", "请先扫码", "登录已失效", "登录失效")
+RE_LOGIN_HINTS = (
+    "扫码登录",
+    "CloudStartLoginRequired",
+    "CloudLoginExpiredStop",
+    "尚未登录",
+    "请先扫码",
+    "登录已失效",
+    "登录失效",
+    "登录态失效",
+)
 RE_SECURITY_HINTS = ("安全验证", "G.T.I.", "SECURITY", "请回到游戏内再次尝试")
 RE_TIMEOUT_HINTS = ("执行超过", "超时")
 
@@ -653,7 +686,12 @@ def _run_core(
                 result.errors.append(f"无法确认登录态（当前 {login_state}），请查看 01-start.jpg")
             return
 
-        steps = build_task_steps(args.mode, args.level)
+        steps = build_task_steps(
+            args.mode,
+            args.level,
+            getattr(args, "plan_mode", "profit"),
+            getattr(args, "ammo_plan", ""),
+        )
         all_ok = True
         for step_index, step in enumerate(steps, start=1):
             rc = run_task_step(
@@ -666,7 +704,85 @@ def _run_core(
                 result=result,
                 step_index=step_index,
             )
+            result_index = len(result.step_results)
             result.step_results.append({"name": step.name, "task": step.task, "exit_code": rc})
+
+            if step.required and rc != 0 and step.task == "AmmoExchangeEntry":
+                # 兑换页异常时重新打开三角洲窗口（退出游戏 → 重新启动并等待任一游戏页恢复）后重试，
+                # 不直接中断整个账号任务。最多重试 2 次。
+                for retry_idx in range(1, 3):
+                    print(
+                        f"[Cloud][Recovery] 子弹兑换步骤失败（rc={rc}），"
+                        f"尝试重新打开三角洲窗口并重试（第 {retry_idx}/2 次）...",
+                        flush=True,
+                    )
+                    recovery_exit = TaskStep(
+                        name=f"ammo-recovery-exit-{retry_idx}",
+                        task="ExitCloudGameEntry",
+                        required=False,
+                    )
+                    run_task_step(
+                        sys.executable,
+                        port,
+                        recovery_exit,
+                        log_path,
+                        90,
+                        out_dir=out_dir,
+                        result=result,
+                        step_index=90 + retry_idx * 3,
+                    )
+                    recovery_reopen = TaskStep(
+                        name=f"ammo-recovery-reopen-{retry_idx}",
+                        task="ReopenDeltaForceEntry",
+                        required=False,
+                    )
+                    reopen_rc = run_task_step(
+                        sys.executable,
+                        port,
+                        recovery_reopen,
+                        log_path,
+                        min(480, max(300, int(args.task_timeout))),
+                        out_dir=out_dir,
+                        result=result,
+                        step_index=91 + retry_idx * 3,
+                    )
+                    if reopen_rc != 0:
+                        print(
+                            f"[Cloud][Recovery] 重新打开三角洲失败（rc={reopen_rc}），继续尝试下一次恢复",
+                            flush=True,
+                        )
+                        continue
+                    retry_step = TaskStep(
+                        name=f"ammo-exchange-retry-{retry_idx}",
+                        task="AmmoExchangeEntry",
+                        extra_args=list(step.extra_args),
+                    )
+                    retry_rc = run_task_step(
+                        sys.executable,
+                        port,
+                        retry_step,
+                        log_path,
+                        min(420, max(180, int(args.task_timeout))),
+                        out_dir=out_dir,
+                        result=result,
+                        step_index=92 + retry_idx * 3,
+                    )
+                    result.step_results.append(
+                        {
+                            "name": retry_step.name,
+                            "task": retry_step.task,
+                            "exit_code": retry_rc,
+                        }
+                    )
+                    if retry_rc == 0:
+                        rc = 0
+                        result.step_results[result_index]["exit_code"] = 0
+                        print(
+                            f"[Cloud][Recovery] 重新打开三角洲后子弹兑换重试成功（第 {retry_idx} 次）",
+                            flush=True,
+                        )
+                        break
+
             if step.required and rc != 0:
                 all_ok = False
                 break
@@ -718,6 +834,10 @@ def _run_core(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="DeltaForceMaa GitHub Actions 云端运行编排器")
     parser.add_argument("--mode", choices=["run", "dry-run", "probe"], default="run", help="run=一次收菜并制造；dry-run=只识别；probe=只检查登录")
+    parser.add_argument("--plan-mode", choices=["profit", "queue"], default="profit", help="profit=按该账号识别等级计算最高时薪；queue=使用该账号独立静态队列")
+    parser.add_argument("--queue-file", default="", help="queue 模式下使用的账号独立 user_config YAML 路径")
+    parser.add_argument("--ammo-plan", default="", help="待执行的军需处子弹兑换清单 JSON 路径")
+    parser.add_argument("--account-name", default="", help="当前运行账号名称，用于满仓通知等信息")
     parser.add_argument("--level", default="all", choices=["all", "1", "2", "3"], help="联机收益折算的制造台等级")
     parser.add_argument("--out-dir", default=str(DEFAULT_OUT_DIR), help="报告与截图输出目录")
     parser.add_argument("--session-in", default=str(PROJECT_ROOT / "cloud-session.b64"), help="输入会话文件（gzip+Base64 或 JSON）")
@@ -739,6 +859,14 @@ def main(argv: list[str] | None = None) -> int:
             except Exception:
                 pass
     args = build_parser().parse_args(argv)
+    os.environ["DF_ACCOUNT_NAME"] = str(getattr(args, "account_name", "") or "").strip()
+    if getattr(args, "queue_file", ""):
+        queue_path = Path(args.queue_file).resolve()
+        if not queue_path.is_file():
+            print(f"[Cloud] 队列文件不存在: {queue_path}")
+            return 1
+        os.environ["DF_USER_CONFIG"] = str(queue_path)
+        print(f"[Cloud] 使用账号独立制造队列: {queue_path}")
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     # 清理上次运行产物，避免旧日志/旧截图混入本次 artifact。

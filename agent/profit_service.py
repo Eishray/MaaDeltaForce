@@ -72,6 +72,7 @@ def _format_ts(ts_ms: Any) -> str:
 def fetch_best_hourly_plan(
     *,
     level: int | str = "all",
+    department_levels: dict[str, int] | None = None,
     top_n: int = 5,
     min_hourly_profit: float = 0.0,
     exclude: list[str] | tuple[str, ...] | None = None,
@@ -96,21 +97,48 @@ def fetch_best_hourly_plan(
     }
 
     snapshot = fcp.fetch_snapshot(timeout=timeout)
-    # 多拉一些候选，避免过滤 exclude 后不足 top_n
-    grouped = fcp.recommend_best_per_place(
-        snapshot,
-        level=level,
-        sort_by="profit_per_hour",
-        complete_only=True,
-        top_n=max(top_n * 3, 15),
-    )
+    dept_levels: dict[str, int] = {}
+    for dep in DEPARTMENTS:
+        if department_levels and dep in department_levels:
+            try:
+                lv = int(department_levels.get(dep) or 0)
+            except (TypeError, ValueError):
+                lv = 0
+            if 1 <= lv <= 3:
+                dept_levels[dep] = lv
+
+    grouped_by_place: dict[str, list[dict[str, Any]]] = {}
+    if dept_levels:
+        # 每个部门按自己的制造台等级单独折算耗时与每小时利润，保证不同账号得到各自的最优方案。
+        for option in fcp.PLACE_OPTIONS:
+            dep = option["dfauto"]
+            place_id = option["id"]
+            use_level = dept_levels.get(dep, level)
+            grouped = fcp.recommend_best_per_place(
+                snapshot,
+                level=use_level,
+                sort_by="profit_per_hour",
+                complete_only=True,
+                top_n=max(top_n * 3, 15),
+            )
+            grouped_by_place[place_id] = list(grouped.get(place_id) or [])
+    else:
+        # 多拉一些候选，避免过滤 exclude 后不足 top_n
+        grouped = fcp.recommend_best_per_place(
+            snapshot,
+            level=level,
+            sort_by="profit_per_hour",
+            complete_only=True,
+            top_n=max(top_n * 3, 15),
+        )
+        grouped_by_place = {option["id"]: list(grouped.get(option["id"]) or []) for option in fcp.PLACE_OPTIONS}
 
     departments_plan: dict[str, list[dict[str, Any]]] = {dep: [] for dep in DEPARTMENTS}
     for option in fcp.PLACE_OPTIONS:
         place_id = option["id"]
         dep = option["dfauto"]
         candidates: list[dict[str, Any]] = []
-        for recipe in grouped.get(place_id) or []:
+        for recipe in grouped_by_place.get(place_id) or []:
             raw_name = str(recipe.get("output_display_name") or recipe.get("output_name") or "").strip()
             game_name = clean_recipe_name(raw_name)
             pph = recipe.get("profit_per_hour")
@@ -142,6 +170,7 @@ def fetch_best_hourly_plan(
         "generated_at_text": _format_ts(snapshot.get("generated_at")),
         "fetched_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "level": level,
+        "department_levels": dept_levels,
         "sort_by": "profit_per_hour",
         "min_hourly_profit": min_hourly_profit,
         "departments": departments_plan,
@@ -185,9 +214,16 @@ def sync_plan_to_user_config(plan: dict[str, Any], path: Path = USER_CONFIG_PATH
 
 
 def print_profit_plan(plan: dict[str, Any]) -> None:
+    dept_levels = plan.get("department_levels") or {}
+    if dept_levels:
+        level_text = " / ".join(
+            f"{DEPARTMENT_LABELS[dep]} Lv.{dept_levels[dep]}" for dep in DEPARTMENTS if dep in dept_levels
+        )
+    else:
+        level_text = str(plan.get("level", "all"))
     print(
         f"[ProfitPlan] 快照时间: {plan.get('generated_at_text', '--')} | "
-        f"等级: {plan.get('level', 'all')} | 排序: 每小时利润"
+        f"等级: {level_text} | 排序: 每小时利润"
     )
     deps = plan.get("departments") or {}
     for dep in DEPARTMENTS:

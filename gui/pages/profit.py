@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QTimer, Qt
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QHeaderView,
@@ -57,15 +57,37 @@ class ProfitPage(ScrollArea):
         title_col.addWidget(self.sub_lbl)
         top.addLayout(title_col, 1)
 
-        self.combo_level = ComboBox(container)
-        self.combo_level.addItems(["全部等级 (all)", "Lv.1", "Lv.2", "Lv.3"])
-        self.combo_level.setFixedWidth(135)
         self.btn_refresh = PrimaryPushButton(FluentIcon.SYNC, "刷新实时行情", container)
         self.btn_sync_cfg = PushButton(FluentIcon.SAVE, "同步 Top1 到队列", container)
-        top.addWidget(self.combo_level)
         top.addWidget(self.btn_refresh)
         top.addWidget(self.btn_sync_cfg)
         layout.addLayout(top)
+
+        level_row = QHBoxLayout()
+        level_row.setSpacing(8)
+        level_row.addWidget(CaptionLabel("制造台等级", container))
+        saved_levels = state.gui_settings.get("profit_bench_levels")
+        if not isinstance(saved_levels, dict):
+            saved_levels = {}
+            old_level = str(state.gui_settings.get("profit_level", "all"))
+            if old_level in ("1", "2", "3"):
+                saved_levels = {dep: old_level for dep in DEPARTMENTS}
+        self.combo_levels: dict[str, ComboBox] = {}
+        for dep in DEPARTMENTS:
+            level_row.addWidget(CaptionLabel(DEPARTMENT_LABELS[dep], container))
+            combo = ComboBox(container)
+            combo.addItems(["全部等级 (all)", "Lv.1", "Lv.2", "Lv.3"])
+            combo.setFixedWidth(115)
+            val = str(saved_levels.get(dep, "all"))
+            combo.setCurrentIndex({"all": 0, "1": 1, "2": 2, "3": 3}.get(val, 0))
+            combo.setToolTip(
+                f"选择{DEPARTMENT_LABELS[dep]}制造台等级后，耗时与每小时收益按该等级重新计算；"
+                "全部等级表示不限制该制造台等级。"
+            )
+            self.combo_levels[dep] = combo
+            level_row.addWidget(combo)
+        level_row.addStretch(1)
+        layout.addLayout(level_row)
 
         # Department Pivot + Table Card
         table_card = CardWidget(container)
@@ -156,6 +178,12 @@ class ProfitPage(ScrollArea):
         self._render_excludes(self.state.excludes)
 
     def _connect_signals(self) -> None:
+        self._level_refresh_timer = QTimer(self)
+        self._level_refresh_timer.setSingleShot(True)
+        self._level_refresh_timer.setInterval(350)
+        self._level_refresh_timer.timeout.connect(self._on_refresh_clicked)
+        for dep, combo in self.combo_levels.items():
+            combo.currentIndexChanged.connect(self._on_level_changed)
         self.btn_refresh.clicked.connect(self._on_refresh_clicked)
         self.btn_sync_cfg.clicked.connect(self.state.sync_top1_to_queue)
         self.btn_exclude_selected.clicked.connect(self._on_exclude_selected)
@@ -169,14 +197,32 @@ class ProfitPage(ScrollArea):
         pal = surface_palette()
         self.sub_lbl.setStyleSheet(f"color: {pal['muted']};")
 
-    def _current_level_value(self) -> str:
+    def _current_levels(self) -> dict[str, str]:
         mapping = {0: "all", 1: "1", 2: "2", 3: "3"}
-        return mapping.get(self.combo_level.currentIndex(), "all")
+        return {
+            dep: mapping.get(combo.currentIndex(), "all")
+            for dep, combo in self.combo_levels.items()
+        }
+
+    def _current_department_levels(self) -> dict[str, int]:
+        levels: dict[str, int] = {}
+        for dep, value in self._current_levels().items():
+            if value in ("1", "2", "3"):
+                levels[dep] = int(value)
+        return levels
+
+    def _on_level_changed(self, _idx: int = 0) -> None:
+        self.state.save_gui_settings({"profit_bench_levels": self._current_levels()})
+        self._level_refresh_timer.start()
 
     def _on_refresh_clicked(self) -> None:
-        lvl = self._current_level_value()
-        self.state.save_gui_settings({"profit_level": lvl})
-        self.state.refresh_profit_plan(level=lvl, top_n=15)
+        self._level_refresh_timer.stop()
+        self.state.save_gui_settings({"profit_bench_levels": self._current_levels()})
+        self.state.refresh_profit_plan(
+            level="all",
+            top_n=15,
+            department_levels=self._current_department_levels(),
+        )
 
     def _select_dep(self, dep: str) -> None:
         self.current_dep = dep
@@ -184,7 +230,18 @@ class ProfitPage(ScrollArea):
 
     def _render_plan(self, plan: dict) -> None:
         ts = (plan or {}).get("generated_at_text", "--")
-        self.sub_lbl.setText(f"数据源: moligod.com · 快照时间: {ts} · 按每小时净收益排序")
+        plan_levels = (plan or {}).get("department_levels") or {}
+        if plan_levels:
+            level_text = " / ".join(
+                f"{DEPARTMENT_LABELS[dep]} Lv.{plan_levels[dep]}"
+                for dep in DEPARTMENTS
+                if dep in plan_levels
+            )
+        else:
+            level_text = "全部等级"
+        self.sub_lbl.setText(
+            f"数据源: moligod.com · 快照时间: {ts} · 制造台等级: {level_text} · 按每小时净收益排序"
+        )
 
         deps = (plan or {}).get("departments") or {}
         rows = deps.get(self.current_dep) or []
@@ -235,7 +292,11 @@ class ProfitPage(ScrollArea):
         if not name_item:
             return
         self.state.add_exclude_item(name_item.text(), dep=self.current_dep, reason="GUI 手动排除")
-        self.state.refresh_profit_plan(level=self._current_level_value(), top_n=15)
+        self.state.refresh_profit_plan(
+            level="all",
+            top_n=15,
+            department_levels=self._current_department_levels(),
+        )
 
     def _on_add_manual_exclude(self) -> None:
         name = self.input_exc_name.text().strip()

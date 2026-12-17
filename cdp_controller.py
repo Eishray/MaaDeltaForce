@@ -102,17 +102,30 @@ class CdpCloudController(CustomController):
         payload: dict[str, Any] = {"id": req_id, "method": method}
         if params:
             payload["params"] = params
-        self._ws.send(json.dumps(payload))
+        try:
+            self._ws.send(json.dumps(payload))
+        except (ConnectionError, OSError, websocket.WebSocketConnectionClosedException) as exc:
+            self._abort_on_disconnect(exc)
 
         deadline = time.monotonic() + self.timeout
         while time.monotonic() < deadline:
-            raw = self._ws.recv()
+            try:
+                raw = self._ws.recv()
+            except (ConnectionError, OSError, websocket.WebSocketConnectionClosedException) as exc:
+                self._abort_on_disconnect(exc)
             msg = json.loads(raw)
             if msg.get("id") == req_id:
                 if "error" in msg:
                     raise RuntimeError(f"CDP {method} 失败: {msg['error']}")
                 return msg.get("result", {})
         raise TimeoutError(f"CDP {method} 响应超时 ({self.timeout}s)")
+
+    @staticmethod
+    def _abort_on_disconnect(exc: BaseException) -> None:
+        print(f"[CDP] 连接已断开，立即终止当前任务: {exc}", flush=True)
+        # 云游戏外壳被手动关闭或页面崩溃后，MaaFramework 会对同一失效 socket 反复重试截图；
+        # 这里直接结束 maa_runner，让 run_cloud 立即进入失败收尾，避免长时间空转日志。
+        os._exit(3)
 
     def _refresh_viewport_metrics(self) -> None:
         try:

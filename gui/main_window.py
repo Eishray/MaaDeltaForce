@@ -24,7 +24,9 @@ from qfluentwidgets import (
 
 from agent.updater import UpdateInfo, launch_installer_update, launch_portable_update_script
 from gui.coach_marks import CoachMarkStep, CoachMarksOverlay
+from gui.craft_setup_dialog import CraftSetupDialog
 from gui.feedback_dialog import FeedbackDialog
+from gui.pages.accounts import AccountsPage
 from gui.pages.dashboard import DashboardPage
 from gui.pages.logs import LogPage
 from gui.pages.profit import ProfitPage
@@ -97,6 +99,7 @@ class MainWindow(MSFluentWindow):
 
         # Sub-pages
         self.dashboard_page = DashboardPage(self.state, self)
+        self.accounts_page = AccountsPage(self.state, self)
         self.profit_page = ProfitPage(self.state, self)
         self.queue_page = QueuePage(self.state, self)
         self.log_page = LogPage(self.state, self)
@@ -107,10 +110,12 @@ class MainWindow(MSFluentWindow):
         self._connect_signals()
         self._center_on_screen()
         self._coach_overlay: CoachMarksOverlay | None = None
+        self._craft_dialog_open = False
+        self._pending_onboarding = not bool(self.state.gui_settings.get("onboarding_completed", False))
 
-        # 首次使用时自动展示新手教学 Coach Marks
-        if not bool(self.state.gui_settings.get("onboarding_completed", False)):
-            QTimer.singleShot(450, self.start_onboarding)
+        # 启动配置弹窗优先；新手引导在配置弹窗关闭后再展示
+        if self._pending_onboarding:
+            QTimer.singleShot(1200, self._maybe_start_onboarding)
 
         # 启动后延迟 3.5 秒静默检查更新（不阻塞冷启动）
         if bool(self.state.gui_settings.get("auto_check_update", True)):
@@ -118,6 +123,7 @@ class MainWindow(MSFluentWindow):
 
     def _init_navigation(self) -> None:
         self.addSubInterface(self.dashboard_page, FluentIcon.HOME, "总览")
+        self.addSubInterface(self.accounts_page, FluentIcon.PEOPLE, "账号")
         self.addSubInterface(self.profit_page, FluentIcon.MARKET, "收益榜")
         self.addSubInterface(self.queue_page, FluentIcon.EDIT, "队列")
         self.addSubInterface(self.log_page, FluentIcon.COMMAND_PROMPT, "日志")
@@ -163,6 +169,8 @@ class MainWindow(MSFluentWindow):
         self.state.update_check_finished.connect(self._on_update_check_finished)
         self.state.update_check_failed.connect(self._on_update_check_failed)
         self.dashboard_page.jump_to_logs.connect(lambda: self.switchTo(self.log_page))
+        self.dashboard_page.craft_setup_requested.connect(self.show_craft_setup_dialog)
+        self.dashboard_page.multi_account_run_requested.connect(self._on_multi_account_run_requested)
         self.log_page.feedback_requested.connect(self._open_feedback_dialog)
         self.settings_page.theme_changed.connect(self._on_theme_changed)
         self.settings_page.replay_onboarding_requested.connect(self.start_onboarding)
@@ -249,6 +257,39 @@ class MainWindow(MSFluentWindow):
                 radius=10,
             ),
         ]
+
+    def _on_multi_account_run_requested(self, mode: str) -> None:
+        """总览页主按钮在存在账号时改为顺序运行全部账号。"""
+        self.switchTo(self.accounts_page)
+        if mode == "loop":
+            self.accounts_page.start_all_accounts("run", loop=True)
+        else:
+            self.accounts_page.start_all_accounts(mode, loop=False)
+
+    def _maybe_start_onboarding(self) -> None:
+        if self._pending_onboarding and not self._craft_dialog_open:
+            self._pending_onboarding = False
+            self.start_onboarding()
+
+    def show_craft_setup_dialog(self) -> None:
+        if self.state.is_running:
+            self._show_toast("warning", "任务正在运行", "请先停止当前任务，再修改制造台等级与制造物品。")
+            return
+        self._craft_dialog_open = True
+        try:
+            dlg = CraftSetupDialog(self.state, self)
+            if dlg.exec() and dlg.result_data is not None:
+                levels, items = dlg.result_data
+                try:
+                    self.state.apply_craft_setup(levels, items)
+                    self.queue_page._load_from_disk()
+                    self.queue_page._render_table()
+                except Exception as exc:
+                    self._show_toast("error", "保存制造配置失败", str(exc))
+        finally:
+            self._craft_dialog_open = False
+        if self._pending_onboarding:
+            QTimer.singleShot(250, self._maybe_start_onboarding)
 
     def start_onboarding(self) -> None:
         if self._coach_overlay is not None:

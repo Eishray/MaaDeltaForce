@@ -380,6 +380,10 @@ def copy_project_files(stage_dir: Path, version: str) -> None:
     exc_src = PROJECT_ROOT / "config" / "profit_exclude.json"
     if exc_src.is_file():
         shutil.copy2(exc_src, cfg_dst / "profit_exclude.json")
+    for cfg_name in ("ammo_exchange_recipes.json", "craft_catalog.json"):
+        data_src = PROJECT_ROOT / "config" / cfg_name
+        if data_src.is_file():
+            shutil.copy2(data_src, cfg_dst / cfg_name)
     runtime_abi = compute_runtime_abi()
     (cfg_dst / "release_mode.json").write_text(
         json.dumps(

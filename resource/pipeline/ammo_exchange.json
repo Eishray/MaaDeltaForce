@@ -1,0 +1,227 @@
+{
+    "ReopenDeltaForceEntry": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 480000,
+        "rate_limit": 1500,
+        "next": [
+            "AmmoNavBulletsTab",
+            "AmmoShopAnyDepartmentTab",
+            "AmmoNavQuartermaster",
+            "BlackSiteCraftPageReady",
+            "CloudGameLobbyReady",
+            "CloudLoginExpiredStop",
+            "[JumpBack]LauncherAgreementDismiss",
+            "[JumpBack]WeGameFriendAuthDismiss",
+            "[JumpBack]WeGamePrivacyAgreeDismiss",
+            "[JumpBack]CloudDisconnectDismiss",
+            "[JumpBack]AntiCheatPrelaunchDismiss",
+            "[JumpBack]CtrlWNoticeDismiss",
+            "[JumpBack]PopupDismissEscMenu",
+            "[JumpBack]PopupDismissObservationNotice",
+            "[JumpBack]HubPressTabToLobby",
+            "[JumpBack]PopupDismissEventContinue",
+            "[JumpBack]ModeSelectConfirmEnterHazard",
+            "[JumpBack]ModeSelectEnterHazard",
+            "[JumpBack]ModeSelectFocusHazardCard",
+            "[JumpBack]ModeSelectSwitchToPermanentTab",
+            "[JumpBack]CloudConfirmKickOtherDevice",
+            "[JumpBack]LauncherClickLaunch",
+            "[JumpBack]CloudDismissExitSummaryClickClose",
+            "[JumpBack]CloudDismissExitSummaryModal",
+            "[JumpBack]CloudStartClickLaunch",
+            "[JumpBack]CloudStartClickReconnect",
+            "[JumpBack]CloudStartWaitQueue",
+            "[JumpBack]GameClientLoadingWait",
+            "[JumpBack]GamePreloadingWait",
+            "CloudStartLoginRequired"
+        ]
+    },
+    "AmmoExchangeEntry": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "AmmoExchangeOrchestrator",
+        "custom_action_param": {
+            "plan_file": ""
+        },
+        "timeout": 300000,
+        "rate_limit": 1000,
+        "post_delay": 1000
+    },
+    "AmmoShopAnyDepartmentTab": {
+        "recognition": "OCR",
+        "expected": "战斗部门|医疗部门|后勤部门|战术部门|研发部门",
+        "roi": [
+            50,
+            28,
+            760,
+            38
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoNavTopDepartment": {
+        "recognition": "OCR",
+        "expected": "部门",
+        "roi": [
+            300,
+            20,
+            150,
+            35
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoNavQuartermaster": {
+        "recognition": "OCR",
+        "expected": "军需处",
+        "roi": [
+            230,
+            58,
+            160,
+            36
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoNavTacticalCard": {
+        "recognition": "OCR",
+        "expected": "战术部门",
+        "roi": [
+            765,
+            420,
+            210,
+            85
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoNavBulletsTab": {
+        "recognition": "OCR",
+        "expected": "子弹",
+        "roi": [
+            80,
+            70,
+            120,
+            38
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoShopLockScan": {
+        "recognition": "OCR",
+        "roi": [
+            50,
+            150,
+            875,
+            545
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoShopCardScan": {
+        "recognition": "OCR",
+        "roi": [
+            50,
+            150,
+            875,
+            545
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoShopPriceChangeTitle": {
+        "recognition": "OCR",
+        "expected": "价格变动|价格波动|价格有变动|价格变动提醒",
+        "roi": [
+            180,
+            120,
+            600,
+            90
+        ],
+        "action": "DoNothing"
+    },
+    "GameLobbyHomeReady": {
+        "recognition": "OCR",
+        "expected": "行前备战|行前准备|开始游戏",
+        "roi": [
+            880,
+            600,
+            380,
+            100
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoShopDetailName": {
+        "recognition": "OCR",
+        "roi": [
+            950,
+            108,
+            335,
+            60
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoShopActionButton": {
+        "recognition": "OCR",
+        "expected": "一键补齐|兑换|已售罄",
+        "roi": [
+            980,
+            600,
+            240,
+            55
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoShopActionRaw": {
+        "recognition": "OCR",
+        "roi": [
+            960,
+            590,
+            280,
+            70
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoShopFillModalTitle": {
+        "recognition": "OCR",
+        "expected": "一键补齐清单",
+        "roi": [
+            220,
+            140,
+            240,
+            55
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoShopExchangeConfirmTitle": {
+        "recognition": "OCR",
+        "expected": "确定用以下物品兑换|确认兑换",
+        "roi": [
+            350,
+            260,
+            600,
+            70
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoShopExchangeConfirmButton": {
+        "recognition": "OCR",
+        "expected": "确认",
+        "roi": [
+            620,
+            425,
+            260,
+            55
+        ],
+        "action": "DoNothing"
+    },
+    "AmmoShopSwipe": {
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [
+            935,
+            300
+        ],
+        "end": [
+            935,
+            500
+        ],
+        "duration": 500,
+        "pre_delay": 50,
+        "post_delay": 1000
+    }
+}

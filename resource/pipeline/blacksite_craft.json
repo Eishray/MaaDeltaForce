@@ -5,7 +5,12 @@
         "timeout": 900000,
         "next": [
             "BlackSiteCraftPageReady",
+            "CloudLoginExpiredStop",
+            "[JumpBack]LauncherAgreementDismiss",
+            "[JumpBack]WeGameFriendAuthDismiss",
+            "[JumpBack]WeGamePrivacyAgreeDismiss",
             "[JumpBack]CloudDisconnectDismiss",
+            "[JumpBack]AntiCheatPrelaunchDismiss",
             "[JumpBack]CtrlWNoticeDismiss",
             "[JumpBack]PopupDismissEscMenu",
             "[JumpBack]PopupDismissObservationNotice",
@@ -37,6 +42,50 @@
             110,
             155,
             110,
+            45
+        ],
+        "action": "DoNothing"
+    },
+    "BlackSiteBenchLevelTech": {
+        "recognition": "OCR",
+        "expected": "Lv",
+        "roi": [
+            110,
+            170,
+            140,
+            45
+        ],
+        "action": "DoNothing"
+    },
+    "BlackSiteBenchLevelWork": {
+        "recognition": "OCR",
+        "expected": "Lv",
+        "roi": [
+            335,
+            170,
+            140,
+            45
+        ],
+        "action": "DoNothing"
+    },
+    "BlackSiteBenchLevelMedical": {
+        "recognition": "OCR",
+        "expected": "Lv",
+        "roi": [
+            110,
+            395,
+            140,
+            45
+        ],
+        "action": "DoNothing"
+    },
+    "BlackSiteBenchLevelArmor": {
+        "recognition": "OCR",
+        "expected": "Lv",
+        "roi": [
+            335,
+            395,
+            140,
             45
         ],
         "action": "DoNothing"

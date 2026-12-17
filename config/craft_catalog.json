@@ -1,0 +1,1484 @@
+{
+  "source": "moligod.com snapshot / config.yaml 过滤",
+  "generated_at_text": "2026-12-15 22:12:52",
+  "departments": {
+    "tech": [
+      {
+        "name": "骨架狙击枪托",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 3762,
+        "estimated_profit": 22569
+      },
+      {
+        "name": "全景红点瞄准镜",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 2527,
+        "estimated_profit": 15163
+      },
+      {
+        "name": "多用途战术增高架",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 2501,
+        "estimated_profit": 15007
+      },
+      {
+        "name": "Osight微型瞄准镜",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 2264,
+        "estimated_profit": 13583
+      },
+      {
+        "name": "俄式准直二倍瞄准镜",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 2001,
+        "estimated_profit": 12006
+      },
+      {
+        "name": "RK-0前握把",
+        "required_level": 1,
+        "period": "4h",
+        "profit_per_hour": 1974,
+        "estimated_profit": 7898
+      },
+      {
+        "name": "M7实用消音器",
+        "required_level": 1,
+        "period": "7h",
+        "profit_per_hour": 1891,
+        "estimated_profit": 13239
+      },
+      {
+        "name": "Cobra准直式瞄准镜",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 1231,
+        "estimated_profit": 7388
+      },
+      {
+        "name": "AN94突击步枪",
+        "required_level": 1,
+        "period": "24h",
+        "profit_per_hour": 1075,
+        "estimated_profit": 25796
+      },
+      {
+        "name": "RM277突击步枪",
+        "required_level": 1,
+        "period": "24h",
+        "profit_per_hour": 1070,
+        "estimated_profit": 25671
+      },
+      {
+        "name": "腾龙突击步枪",
+        "required_level": 1,
+        "period": "24h",
+        "profit_per_hour": 935,
+        "estimated_profit": 22436
+      },
+      {
+        "name": "FS-12霰弹枪",
+        "required_level": 1,
+        "period": "24h",
+        "profit_per_hour": 828,
+        "estimated_profit": 19884
+      },
+      {
+        "name": "OLIGHT WARRIOR 3S战术手电",
+        "required_level": 1,
+        "period": "4h30m",
+        "profit_per_hour": 727,
+        "estimated_profit": 3270
+      },
+      {
+        "name": "灵眼3/7测距狙击瞄准镜",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 685,
+        "estimated_profit": 4109
+      },
+      {
+        "name": "MCX LT突击步枪",
+        "required_level": 1,
+        "period": "24h",
+        "profit_per_hour": 557,
+        "estimated_profit": 13359
+      },
+      {
+        "name": "LPVO多倍率战斗瞄具",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 346,
+        "estimated_profit": 2079
+      },
+      {
+        "name": "战斗红点瞄准镜",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 212,
+        "estimated_profit": 1273
+      },
+      {
+        "name": "M157火控光学系统",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 195,
+        "estimated_profit": 1172
+      },
+      {
+        "name": "微型红点瞄准镜",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": 188,
+        "estimated_profit": 1127
+      },
+      {
+        "name": "AK-12突击步枪",
+        "required_level": 1,
+        "period": "24h",
+        "profit_per_hour": 28,
+        "estimated_profit": 679
+      },
+      {
+        "name": "M14射手步枪",
+        "required_level": 1,
+        "period": "30h",
+        "profit_per_hour": -179,
+        "estimated_profit": -5378
+      },
+      {
+        "name": "LA-3C绿色激光镭指",
+        "required_level": 1,
+        "period": "4h30m",
+        "profit_per_hour": -204,
+        "estimated_profit": -917
+      },
+      {
+        "name": "枢机稳固枪托",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": -341,
+        "estimated_profit": -2047
+      },
+      {
+        "name": "PEQ-2红色激光镭指",
+        "required_level": 1,
+        "period": "4h30m",
+        "profit_per_hour": -354,
+        "estimated_profit": -1592
+      },
+      {
+        "name": "战术三角握把",
+        "required_level": 1,
+        "period": "4h",
+        "profit_per_hour": -459,
+        "estimated_profit": -1836
+      },
+      {
+        "name": "战术垂直握把",
+        "required_level": 1,
+        "period": "4h",
+        "profit_per_hour": -512,
+        "estimated_profit": -2048
+      },
+      {
+        "name": "侵掠核心枪托",
+        "required_level": 1,
+        "period": "6h",
+        "profit_per_hour": -629,
+        "estimated_profit": -3776
+      },
+      {
+        "name": "炽火抑制器",
+        "required_level": 1,
+        "period": "7h",
+        "profit_per_hour": -716,
+        "estimated_profit": -5011
+      },
+      {
+        "name": "薪火螺旋消焰器",
+        "required_level": 1,
+        "period": "7h",
+        "profit_per_hour": -1315,
+        "estimated_profit": -9207
+      },
+      {
+        "name": "蜂网遮光罩",
+        "required_level": 1,
+        "period": "4h30m",
+        "profit_per_hour": -4097,
+        "estimated_profit": -18436
+      },
+      {
+        "name": "OLIGHT Odin S战术手电",
+        "required_level": 1,
+        "period": "4h30m",
+        "profit_per_hour": -16465,
+        "estimated_profit": -74094
+      },
+      {
+        "name": "耀斑战术手电",
+        "required_level": 1,
+        "period": "4h30m",
+        "profit_per_hour": -21302,
+        "estimated_profit": -95861
+      },
+      {
+        "name": "微型瞄具增高架",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": 2716,
+        "estimated_profit": 16296
+      },
+      {
+        "name": "复合弓",
+        "required_level": 2,
+        "period": "12h",
+        "profit_per_hour": 2596,
+        "estimated_profit": 31158
+      },
+      {
+        "name": "SVD狙击步枪",
+        "required_level": 2,
+        "period": "16h",
+        "profit_per_hour": 2487,
+        "estimated_profit": 39786
+      },
+      {
+        "name": "PSG-1射手步枪",
+        "required_level": 2,
+        "period": "16h",
+        "profit_per_hour": 1899,
+        "estimated_profit": 30390
+      },
+      {
+        "name": "闪电导轨枪托",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": 1894,
+        "estimated_profit": 11367
+      },
+      {
+        "name": "M700狙击步枪",
+        "required_level": 2,
+        "period": "24h",
+        "profit_per_hour": 1691,
+        "estimated_profit": 40578
+      },
+      {
+        "name": "先进多口径消音器",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 1554,
+        "estimated_profit": 10876
+      },
+      {
+        "name": "X25U斜侧战斗握把",
+        "required_level": 2,
+        "period": "4h",
+        "profit_per_hour": 1088,
+        "estimated_profit": 4354
+      },
+      {
+        "name": "侧置Osight微型瞄准镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": 632,
+        "estimated_profit": 3789
+      },
+      {
+        "name": "侧置全景红点瞄准镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": 616,
+        "estimated_profit": 3699
+      },
+      {
+        "name": "ACOG精准六倍镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": 485,
+        "estimated_profit": 2909
+      },
+      {
+        "name": "DBAL-X2紫色激光镭指",
+        "required_level": 2,
+        "period": "4h30m",
+        "profit_per_hour": 403,
+        "estimated_profit": 1815
+      },
+      {
+        "name": "沙暴垂直补偿器",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 222,
+        "estimated_profit": 1552
+      },
+      {
+        "name": "堡垒水平补偿器",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 219,
+        "estimated_profit": 1533
+      },
+      {
+        "name": "死寂消音器",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 216,
+        "estimated_profit": 1514
+      },
+      {
+        "name": "XRO快速反应瞄准镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": 186,
+        "estimated_profit": 1115
+      },
+      {
+        "name": "AKM突击步枪",
+        "required_level": 2,
+        "period": "24h",
+        "profit_per_hour": 83,
+        "estimated_profit": 2001
+      },
+      {
+        "name": "K1精英斜角握把",
+        "required_level": 2,
+        "period": "4h",
+        "profit_per_hour": -250,
+        "estimated_profit": -1000
+      },
+      {
+        "name": "PERST-7蓝色激光镭指",
+        "required_level": 2,
+        "period": "4h30m",
+        "profit_per_hour": -264,
+        "estimated_profit": -1188
+      },
+      {
+        "name": "416轻型枪托",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": -266,
+        "estimated_profit": -1595
+      },
+      {
+        "name": "416稳固枪托",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": -280,
+        "estimated_profit": -1682
+      },
+      {
+        "name": "竞赛阻手器",
+        "required_level": 2,
+        "period": "4h",
+        "profit_per_hour": -492,
+        "estimated_profit": -1968
+      },
+      {
+        "name": "侧置战斗红点瞄准镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": -530,
+        "estimated_profit": -3181
+      },
+      {
+        "name": "斜角阻手器",
+        "required_level": 2,
+        "period": "4h",
+        "profit_per_hour": -531,
+        "estimated_profit": -2124
+      },
+      {
+        "name": "侧置XRO快速反应瞄准镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": -540,
+        "estimated_profit": -3243
+      },
+      {
+        "name": "CR棱镜阻手器",
+        "required_level": 2,
+        "period": "4h",
+        "profit_per_hour": -582,
+        "estimated_profit": -2326
+      },
+      {
+        "name": "侧置微型红点瞄准镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": -589,
+        "estimated_profit": -3536
+      },
+      {
+        "name": "3/7可调倍率狙击镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": -618,
+        "estimated_profit": -3709
+      },
+      {
+        "name": "HAMR组合瞄准镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": -719,
+        "estimated_profit": -4314
+      },
+      {
+        "name": "共振二代前握把",
+        "required_level": 2,
+        "period": "4h",
+        "profit_per_hour": -1173,
+        "estimated_profit": -4693
+      },
+      {
+        "name": "光学狙击8倍瞄准镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": -1666,
+        "estimated_profit": -9996
+      },
+      {
+        "name": "海神消焰器",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": -1852,
+        "estimated_profit": -12967
+      },
+      {
+        "name": "6/12神射手变倍狙击镜",
+        "required_level": 2,
+        "period": "6h",
+        "profit_per_hour": -3828,
+        "estimated_profit": -22971
+      },
+      {
+        "name": "黎明三角手电握把",
+        "required_level": 2,
+        "period": "4h",
+        "profit_per_hour": -5480,
+        "estimated_profit": -21919
+      },
+      {
+        "name": "OLIGHT Baldr Pro R多功能手电",
+        "required_level": 2,
+        "period": "4h30m",
+        "profit_per_hour": -6648,
+        "estimated_profit": -29916
+      },
+      {
+        "name": "伸缩脚架握把",
+        "required_level": 2,
+        "period": "4h",
+        "profit_per_hour": -7900,
+        "estimated_profit": -31600
+      },
+      {
+        "name": "破晓垂直手电握把",
+        "required_level": 2,
+        "period": "4h",
+        "profit_per_hour": -8722,
+        "estimated_profit": -34890
+      },
+      {
+        "name": "XCOG突击3.5倍瞄准镜",
+        "required_level": 3,
+        "period": "6h",
+        "profit_per_hour": 3609,
+        "estimated_profit": 21653
+      },
+      {
+        "name": "视点3倍瞄准镜",
+        "required_level": 3,
+        "period": "6h",
+        "profit_per_hour": 2616,
+        "estimated_profit": 15698
+      },
+      {
+        "name": "轻语战术消音器",
+        "required_level": 3,
+        "period": "7h",
+        "profit_per_hour": 2107,
+        "estimated_profit": 14752
+      },
+      {
+        "name": "棱镜通用二倍光学瞄具",
+        "required_level": 3,
+        "period": "6h",
+        "profit_per_hour": 1763,
+        "estimated_profit": 10580
+      },
+      {
+        "name": "M4A1突击步枪",
+        "required_level": 3,
+        "period": "24h",
+        "profit_per_hour": 1508,
+        "estimated_profit": 36180
+      },
+      {
+        "name": "SKS射手步枪",
+        "required_level": 3,
+        "period": "32h",
+        "profit_per_hour": 1260,
+        "estimated_profit": 40316
+      },
+      {
+        "name": "AUG突击步枪",
+        "required_level": 3,
+        "period": "24h",
+        "profit_per_hour": 1127,
+        "estimated_profit": 27055
+      },
+      {
+        "name": "QJB201轻机枪",
+        "required_level": 3,
+        "period": "20h",
+        "profit_per_hour": 778,
+        "estimated_profit": 15551
+      },
+      {
+        "name": "QCQ171冲锋枪",
+        "required_level": 3,
+        "period": "48h",
+        "profit_per_hour": 579,
+        "estimated_profit": 27783
+      },
+      {
+        "name": "影袭导轨枪托",
+        "required_level": 3,
+        "period": "6h",
+        "profit_per_hour": 435,
+        "estimated_profit": 2608
+      },
+      {
+        "name": "UR特种战术枪托",
+        "required_level": 3,
+        "period": "6h",
+        "profit_per_hour": 379,
+        "estimated_profit": 2274
+      },
+      {
+        "name": "影袭托芯枪托",
+        "required_level": 3,
+        "period": "6h",
+        "profit_per_hour": 367,
+        "estimated_profit": 2203
+      },
+      {
+        "name": "MK4冲锋枪",
+        "required_level": 3,
+        "period": "48h",
+        "profit_per_hour": 313,
+        "estimated_profit": 15013
+      },
+      {
+        "name": "SR-3M紧凑突击步枪",
+        "required_level": 3,
+        "period": "48h",
+        "profit_per_hour": 284,
+        "estimated_profit": 13614
+      },
+      {
+        "name": "PKM通用机枪",
+        "required_level": 3,
+        "period": "20h",
+        "profit_per_hour": -94,
+        "estimated_profit": -1873
+      },
+      {
+        "name": "P90冲锋枪",
+        "required_level": 3,
+        "period": "48h",
+        "profit_per_hour": -128,
+        "estimated_profit": -6146
+      },
+      {
+        "name": "MRGS镂空枪托",
+        "required_level": 3,
+        "period": "6h",
+        "profit_per_hour": -238,
+        "estimated_profit": -1430
+      },
+      {
+        "name": "共振人体工程握把",
+        "required_level": 3,
+        "period": "4h",
+        "profit_per_hour": -324,
+        "estimated_profit": -1296
+      },
+      {
+        "name": "幻影垂直握把",
+        "required_level": 3,
+        "period": "4h",
+        "profit_per_hour": -431,
+        "estimated_profit": -1723
+      },
+      {
+        "name": "相位战斗前握把",
+        "required_level": 3,
+        "period": "4h",
+        "profit_per_hour": -736,
+        "estimated_profit": -2943
+      },
+      {
+        "name": "M249轻机枪",
+        "required_level": 3,
+        "period": "20h",
+        "profit_per_hour": -1545,
+        "estimated_profit": -30901
+      },
+      {
+        "name": "1p-29俄制3倍瞄准镜",
+        "required_level": 3,
+        "period": "6h",
+        "profit_per_hour": -1686,
+        "estimated_profit": -10115
+      },
+      {
+        "name": "密令斜角握把",
+        "required_level": 3,
+        "period": "4h",
+        "profit_per_hour": -1956,
+        "estimated_profit": -7823
+      },
+      {
+        "name": "钛金竞赛制退器",
+        "required_level": 3,
+        "period": "7h",
+        "profit_per_hour": -2330,
+        "estimated_profit": -16307
+      },
+      {
+        "name": "先进热融合全息瞄准镜",
+        "required_level": 3,
+        "period": "6h",
+        "profit_per_hour": -6077,
+        "estimated_profit": -36462
+      },
+      {
+        "name": "先进白热成像战斗瞄准镜",
+        "required_level": 3,
+        "period": "6h",
+        "profit_per_hour": -16959,
+        "estimated_profit": -101753
+      }
+    ],
+    "work": [
+      {
+        "name": ".45 ACP FMJ",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 10450,
+        "estimated_profit": 52252
+      },
+      {
+        "name": "12 Gauge 箭形弹",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 10296,
+        "estimated_profit": 51479
+      },
+      {
+        "name": "7.62x39mm PS",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 10094,
+        "estimated_profit": 50472
+      },
+      {
+        "name": "5.56x45mm M855",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 9996,
+        "estimated_profit": 49980
+      },
+      {
+        "name": "5.45x39mm PS",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 9111,
+        "estimated_profit": 45555
+      },
+      {
+        "name": "5.8x42mm DVP88",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 8792,
+        "estimated_profit": 43960
+      },
+      {
+        "name": "5.7x28mm L191",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 8683,
+        "estimated_profit": 43415
+      },
+      {
+        "name": "4.6x30mm Subsonic SX",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 8465,
+        "estimated_profit": 42327
+      },
+      {
+        "name": "7.62x51mm BPZ",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 8200,
+        "estimated_profit": 41000
+      },
+      {
+        "name": "12 Gauge独头 FTX",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 8188,
+        "estimated_profit": 40938
+      },
+      {
+        "name": "9x39mm SP5",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 8108,
+        "estimated_profit": 40539
+      },
+      {
+        "name": ".357 Magnum JHP",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 7606,
+        "estimated_profit": 38029
+      },
+      {
+        "name": "9x19mm AP6.3",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 6961,
+        "estimated_profit": 34803
+      },
+      {
+        "name": ".50 AE JHP",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 6320,
+        "estimated_profit": 31602
+      },
+      {
+        "name": "7.62x54R T46M",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 5352,
+        "estimated_profit": 26759
+      },
+      {
+        "name": "9x19mm RIP",
+        "required_level": 1,
+        "period": "15h",
+        "profit_per_hour": 4889,
+        "estimated_profit": 73334
+      },
+      {
+        "name": ".357 Magnum 9号霰射\"鼠弹\"",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": 4331,
+        "estimated_profit": 21656
+      },
+      {
+        "name": ".45 ACP RIP",
+        "required_level": 1,
+        "period": "15h",
+        "profit_per_hour": 4176,
+        "estimated_profit": 62647
+      },
+      {
+        "name": "5.7x28mm R37.F",
+        "required_level": 1,
+        "period": "15h",
+        "profit_per_hour": 3923,
+        "estimated_profit": 58848
+      },
+      {
+        "name": "玻纤柳叶箭矢",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": -1377,
+        "estimated_profit": -6886
+      },
+      {
+        "name": "12.7x55mm PS12A",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": -1641,
+        "estimated_profit": -8203
+      },
+      {
+        "name": "45-70 Govt RN",
+        "required_level": 1,
+        "period": "5h",
+        "profit_per_hour": -5592,
+        "estimated_profit": -27960
+      },
+      {
+        "name": "5.45x39mm BT",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 22410,
+        "estimated_profit": 156873
+      },
+      {
+        "name": ".45 ACP AP",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 15881,
+        "estimated_profit": 111166
+      },
+      {
+        "name": "5.8x42mm DBP10",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 15639,
+        "estimated_profit": 109475
+      },
+      {
+        "name": "5.7x28mm SS193",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 14467,
+        "estimated_profit": 101266
+      },
+      {
+        "name": "12 Gauge 龙息弹",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 14055,
+        "estimated_profit": 98386
+      },
+      {
+        "name": "9x39mm SP6",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 13160,
+        "estimated_profit": 92123
+      },
+      {
+        "name": "9x19mm PBP",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 12091,
+        "estimated_profit": 84636
+      },
+      {
+        "name": "7.62x54R LPS",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 10642,
+        "estimated_profit": 74492
+      },
+      {
+        "name": "4.6x30mm FMJ SX",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 9951,
+        "estimated_profit": 69658
+      },
+      {
+        "name": "5.56x45mm M855A1",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 9109,
+        "estimated_profit": 63762
+      },
+      {
+        "name": "6.8x51mm FMJ",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 8126,
+        "estimated_profit": 56883
+      },
+      {
+        "name": "7.62x39mm BP",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 7146,
+        "estimated_profit": 50022
+      },
+      {
+        "name": "12.7x55mm PD12双头弹",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 4034,
+        "estimated_profit": 28241
+      },
+      {
+        "name": "7.62x51mm M80",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": 664,
+        "estimated_profit": 4648
+      },
+      {
+        "name": "45-70 Govt FMJ",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": -3631,
+        "estimated_profit": -25414
+      },
+      {
+        "name": ".50 AE FMJ",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": -5155,
+        "estimated_profit": -36084
+      },
+      {
+        "name": "12.7x55mm PS12",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": -5292,
+        "estimated_profit": -37042
+      },
+      {
+        "name": "12 Gauge独头 AP-20",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": -6910,
+        "estimated_profit": -48371
+      },
+      {
+        "name": "碳纤维刺骨箭矢",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": -8497,
+        "estimated_profit": -59479
+      },
+      {
+        "name": ".357 Magnum FMJ",
+        "required_level": 2,
+        "period": "7h",
+        "profit_per_hour": -9094,
+        "estimated_profit": -63659
+      },
+      {
+        "name": "4.6x30mm AP SX",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 26848,
+        "estimated_profit": 214787
+      },
+      {
+        "name": "5.45x39mm BS",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 26722,
+        "estimated_profit": 213780
+      },
+      {
+        "name": "9x39mm BP",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 24938,
+        "estimated_profit": 199508
+      },
+      {
+        "name": "5.8x42mm DVC12",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 24552,
+        "estimated_profit": 196415
+      },
+      {
+        "name": "7.62x51mm M62",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 22967,
+        "estimated_profit": 183736
+      },
+      {
+        "name": "5.56x45mm M995",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 22373,
+        "estimated_profit": 178981
+      },
+      {
+        "name": "7.62x39mm AP",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 21743,
+        "estimated_profit": 173942
+      },
+      {
+        "name": "5.7x28mm SS190",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 21247,
+        "estimated_profit": 169975
+      },
+      {
+        "name": "7.62x54R BT",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 15354,
+        "estimated_profit": 122832
+      },
+      {
+        "name": ".300 BLK TTV",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 10668,
+        "estimated_profit": 85341
+      },
+      {
+        "name": "6.8x51mm Hybrid",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 9911,
+        "estimated_profit": 79289
+      },
+      {
+        "name": ".338 Lap Mag AP",
+        "required_level": 3,
+        "period": "4h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": ".50 BMG M3 K-0",
+        "required_level": 3,
+        "period": "4h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": ".50 BMG M903 SLAP",
+        "required_level": 3,
+        "period": "4h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "6.8x51mm AP",
+        "required_level": 3,
+        "period": "4h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "7.62x51mm M61",
+        "required_level": 3,
+        "period": "4h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "7.62x54R SNB",
+        "required_level": 3,
+        "period": "4h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "碳纤维穿甲箭矢",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": -615,
+        "estimated_profit": -4922
+      },
+      {
+        "name": "45-70 Govt FTX",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": -10094,
+        "estimated_profit": -80756
+      },
+      {
+        "name": "12.7x55mm PS12B",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": -20948,
+        "estimated_profit": -167583
+      }
+    ],
+    "medical": [
+      {
+        "name": "OE2战斗兴奋剂",
+        "required_level": 1,
+        "period": "12h",
+        "profit_per_hour": 1952,
+        "estimated_profit": 23421
+      },
+      {
+        "name": "体能激活针",
+        "required_level": 1,
+        "period": "12h",
+        "profit_per_hour": 1471,
+        "estimated_profit": 17647
+      },
+      {
+        "name": "感知激活针",
+        "required_level": 1,
+        "period": "12h",
+        "profit_per_hour": 1004,
+        "estimated_profit": 12048
+      },
+      {
+        "name": "M1肌肉强化针",
+        "required_level": 1,
+        "period": "12h",
+        "profit_per_hour": 646,
+        "estimated_profit": 7756
+      },
+      {
+        "name": "去甲肾上腺素",
+        "required_level": 1,
+        "period": "12h",
+        "profit_per_hour": 443,
+        "estimated_profit": 5319
+      },
+      {
+        "name": "精密头盔维修包",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 4938,
+        "estimated_profit": 39501
+      },
+      {
+        "name": "M2肌肉注射剂",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 4812,
+        "estimated_profit": 38496
+      },
+      {
+        "name": "感知强化剂",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 4373,
+        "estimated_profit": 34983
+      },
+      {
+        "name": "体能强化剂",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 3276,
+        "estimated_profit": 26208
+      },
+      {
+        "name": "战地医疗箱",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 2824,
+        "estimated_profit": 22595
+      },
+      {
+        "name": "精密护甲维修包",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 1324,
+        "estimated_profit": 10590
+      },
+      {
+        "name": "高级头盔维修组合",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": 3190,
+        "estimated_profit": 25524
+      },
+      {
+        "name": "高级护甲维修组合",
+        "required_level": 3,
+        "period": "8h",
+        "profit_per_hour": -4360,
+        "estimated_profit": -34876
+      }
+    ],
+    "armor": [
+      {
+        "name": "GIR野战胸挂",
+        "required_level": 1,
+        "period": "8h",
+        "profit_per_hour": 9770,
+        "estimated_profit": 78156
+      },
+      {
+        "name": "DICH 训练头盔",
+        "required_level": 1,
+        "period": "14h",
+        "profit_per_hour": 8486,
+        "estimated_profit": 118799
+      },
+      {
+        "name": "DRC先进侦察胸挂",
+        "required_level": 1,
+        "period": "8h",
+        "profit_per_hour": 8142,
+        "estimated_profit": 65139
+      },
+      {
+        "name": "MK-2战术背心",
+        "required_level": 1,
+        "period": "16h",
+        "profit_per_hour": 7569,
+        "estimated_profit": 121099
+      },
+      {
+        "name": "GT1 战术头盔",
+        "required_level": 1,
+        "period": "14h",
+        "profit_per_hour": 6120,
+        "estimated_profit": 85676
+      },
+      {
+        "name": "DT-AVS防弹衣",
+        "required_level": 1,
+        "period": "16h",
+        "profit_per_hour": 5937,
+        "estimated_profit": 94986
+      },
+      {
+        "name": "突击手防弹背心",
+        "required_level": 1,
+        "period": "16h",
+        "profit_per_hour": 5392,
+        "estimated_profit": 86265
+      },
+      {
+        "name": "突击者战术背心",
+        "required_level": 1,
+        "period": "8h",
+        "profit_per_hour": 5118,
+        "estimated_profit": 40945
+      },
+      {
+        "name": "HMP特勤防弹衣",
+        "required_level": 1,
+        "period": "16h",
+        "profit_per_hour": 5091,
+        "estimated_profit": 81453
+      },
+      {
+        "name": "MHS 战术头盔",
+        "required_level": 1,
+        "period": "14h",
+        "profit_per_hour": 5067,
+        "estimated_profit": 70942
+      },
+      {
+        "name": "GN 久战重型夜视头盔",
+        "required_level": 1,
+        "period": "14h",
+        "profit_per_hour": 4943,
+        "estimated_profit": 69197
+      },
+      {
+        "name": "D2战术登山包",
+        "required_level": 1,
+        "period": "12h",
+        "profit_per_hour": 2916,
+        "estimated_profit": 34996
+      },
+      {
+        "name": "GT1户外登山包",
+        "required_level": 1,
+        "period": "12h",
+        "profit_per_hour": 2723,
+        "estimated_profit": 32677
+      },
+      {
+        "name": "生存战术背包",
+        "required_level": 1,
+        "period": "12h",
+        "profit_per_hour": 2539,
+        "estimated_profit": 30473
+      },
+      {
+        "name": "MAP侦察背包",
+        "required_level": 1,
+        "period": "12h",
+        "profit_per_hour": 1264,
+        "estimated_profit": 15168
+      },
+      {
+        "name": "强袭战术背心",
+        "required_level": 1,
+        "period": "8h",
+        "profit_per_hour": 1180,
+        "estimated_profit": 9444
+      },
+      {
+        "name": "野战徒步背包",
+        "required_level": 1,
+        "period": "12h",
+        "profit_per_hour": 752,
+        "estimated_profit": 9026
+      },
+      {
+        "name": "D6 战术头盔",
+        "required_level": 1,
+        "period": "14h",
+        "profit_per_hour": 97,
+        "estimated_profit": 1360
+      },
+      {
+        "name": "DICH-1战术头盔",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 17972,
+        "estimated_profit": 143775
+      },
+      {
+        "name": "重型突击背心",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 16757,
+        "estimated_profit": 134056
+      },
+      {
+        "name": "精英防弹背心",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 16432,
+        "estimated_profit": 131460
+      },
+      {
+        "name": "GT5野战背包",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 15996,
+        "estimated_profit": 127968
+      },
+      {
+        "name": "FS复合防弹衣",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 14212,
+        "estimated_profit": 113700
+      },
+      {
+        "name": "GN 重型头盔",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 12989,
+        "estimated_profit": 103914
+      },
+      {
+        "name": "Hvk-2防弹衣",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 12862,
+        "estimated_profit": 102898
+      },
+      {
+        "name": "D3战术登山包",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 6578,
+        "estimated_profit": 52621
+      },
+      {
+        "name": "HLS-2重型背包",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 4298,
+        "estimated_profit": 34382
+      },
+      {
+        "name": "Mask-1铁壁头盔",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 3601,
+        "estimated_profit": 28810
+      },
+      {
+        "name": "ALS背负系统",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": 1106,
+        "estimated_profit": 8847
+      },
+      {
+        "name": "DAR突击手胸挂",
+        "required_level": 2,
+        "period": "12h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "飓风战术胸挂",
+        "required_level": 2,
+        "period": "12h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "黑鹰野战胸挂",
+        "required_level": 2,
+        "period": "12h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "GN 重型夜视头盔",
+        "required_level": 2,
+        "period": "8h",
+        "profit_per_hour": -3043,
+        "estimated_profit": -24342
+      },
+      {
+        "name": "D7战术背包",
+        "required_level": 3,
+        "period": "12h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "DICH-9重型头盔",
+        "required_level": 3,
+        "period": "12h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "GT5 指挥官头盔",
+        "required_level": 3,
+        "period": "12h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "H70 夜视精英头盔",
+        "required_level": 3,
+        "period": "12h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "泰坦防弹装甲",
+        "required_level": 3,
+        "period": "12h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "特里克MAS2.0装甲",
+        "required_level": 3,
+        "period": "12h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      },
+      {
+        "name": "金刚防弹衣",
+        "required_level": 3,
+        "period": "12h",
+        "profit_per_hour": 0,
+        "estimated_profit": 0
+      }
+    ]
+  }
+}

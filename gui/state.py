@@ -95,6 +95,8 @@ DEFAULT_GUI_SETTINGS: dict[str, Any] = {
     "cdp_port": 9229,
     "plan_mode": "profit",
     "profit_level": "all",
+    "profit_bench_levels": {"tech": "all", "work": "all", "medical": "all", "armor": "all"},
+    "bench_levels": {"tech": 1, "work": 1, "medical": 1, "armor": 1},
     "save_draw": False,
     "theme": "dark",
     "accent_color": "#00C896",
@@ -199,14 +201,24 @@ class ProfitFetchWorker(QThread):
     finished_plan = Signal(dict)
     failed = Signal(str)
 
-    def __init__(self, level: str = "all", top_n: int = 15, parent: QObject | None = None) -> None:
+    def __init__(
+        self,
+        level: str = "all",
+        top_n: int = 15,
+        department_levels: dict[str, int] | None = None,
+        parent: QObject | None = None,
+    ) -> None:
         super().__init__(parent)
         self.level = level
         self.top_n = top_n
+        self.department_levels = dict(department_levels or {})
 
     def run(self) -> None:
         try:
-            plan = fetch_best_hourly_plan(level=self.level, top_n=self.top_n)
+            kwargs: dict[str, Any] = {"level": self.level, "top_n": self.top_n}
+            if self.department_levels:
+                kwargs["department_levels"] = self.department_levels
+            plan = fetch_best_hourly_plan(**kwargs)
             self.finished_plan.emit(plan)
         except Exception as exc:
             self.failed.emit(str(exc))
@@ -458,7 +470,12 @@ class WebhookTestWorker(QThread):
                     "msgtype": "text",
                     "title": "三角洲特勤处测试通知",
                     "content": {"text": msg},
-                    "text": {"content": msg},
+                    "text": {
+                        "content": msg,
+                        "mentioned_list": ["@all"],
+                        "mentioned_mobile_list": ["@all"],
+                    },
+                    "at": {"isAtAll": True},
                 },
                 ensure_ascii=False,
             ).encode("utf-8")
@@ -632,11 +649,78 @@ class AppState(QObject):
             ryaml.dump(ucfg, f)
         self.toast_requested.emit("success", "队列已保存", f"{DEPARTMENT_LABELS[dep]} 静态制造队列已写入 user_config.yaml")
 
+    def apply_craft_setup(
+        self,
+        levels: dict[str, int],
+        selected_items: dict[str, str],
+    ) -> None:
+        """保存四个制造台等级和选中的物品，并切换为静态队列模式。"""
+        clean_levels: dict[str, int] = {}
+        for dep in DEPARTMENTS:
+            try:
+                lvl = int(levels.get(dep) or 1)
+            except (TypeError, ValueError):
+                lvl = 1
+            clean_levels[dep] = max(1, min(3, lvl))
+
+        ryaml = YAML()
+        ryaml.indent(mapping=2, sequence=4, offset=2)
+        ryaml.preserve_quotes = True
+        ryaml.width = 120
+        with USER_CONFIG_PATH.open("r", encoding="utf-8") as f:
+            ucfg = ryaml.load(f) or {}
+        for dep in DEPARTMENTS:
+            name = str(selected_items.get(dep) or "").strip()
+            if name:
+                seq = CommentedSeq()
+                row = CommentedSeq([name, -1])
+                row.fa.set_flow_style()
+                seq.append(row)
+                ucfg[dep] = seq
+            else:
+                ucfg[dep] = None
+        with USER_CONFIG_PATH.open("w", encoding="utf-8") as f:
+            ryaml.dump(ucfg, f)
+
+        self.save_gui_settings(
+            {
+                "bench_levels": clean_levels,
+                "plan_mode": "queue",
+            }
+        )
+        self.toast_requested.emit(
+            "success",
+            "制造方案已保存",
+            "已按等级写入 user_config.yaml，规划模式切换为静态队列",
+        )
+
     # ---------- 收益与排除管理 ----------
 
-    def refresh_profit_plan(self, level: str | None = None, top_n: int = 15) -> None:
-        lvl = level or str(self.gui_settings.get("profit_level", "all"))
-        worker = ProfitFetchWorker(level=lvl, top_n=top_n, parent=self)
+    def refresh_profit_plan(
+        self,
+        level: str | None = None,
+        top_n: int = 15,
+        department_levels: dict[str, int] | None = None,
+    ) -> None:
+        if department_levels is None:
+            raw_levels = self.gui_settings.get("profit_bench_levels")
+            department_levels = {}
+            if isinstance(raw_levels, dict):
+                for dep, raw in raw_levels.items():
+                    try:
+                        lv = int(raw)
+                    except (TypeError, ValueError):
+                        continue
+                    if dep in DEPARTMENTS and 1 <= lv <= 3:
+                        department_levels[dep] = lv
+        department_levels = dict(department_levels or {})
+        lvl = level or ("all" if department_levels else str(self.gui_settings.get("profit_level", "all")))
+        worker = ProfitFetchWorker(
+            level=lvl,
+            top_n=top_n,
+            department_levels=department_levels,
+            parent=self,
+        )
         self._track_worker(worker)
 
         def on_ok(plan: dict[str, Any]) -> None:
