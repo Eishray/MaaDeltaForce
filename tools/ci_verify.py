@@ -73,6 +73,15 @@ def run_portable_smoke(portable_dir: Path) -> int:
     assert not bat_files, f"Unexpected .bat files in portable release: {bat_files}"
     assert (root / "DeltaForceMaa.exe").is_file(), "Missing DeltaForceMaa.exe"
     assert (root / "config" / "release_mode.json").is_file(), "Missing config/release_mode.json"
+    for required in (
+        "cloud/__init__.py",
+        "cloud/session_cli.py",
+        "cloud/session_bridge.py",
+        "cloud/run_cloud.py",
+        "config/ammo_exchange_recipes.json",
+        "config/craft_catalog.json",
+    ):
+        assert (root / required).is_file(), f"Missing runtime file in portable release: {required}"
     assert not (root / "cloud-shell" / "cache").exists(), "Unexpected cloud-shell/cache in release"
 
     from PIL import Image  # noqa: F401

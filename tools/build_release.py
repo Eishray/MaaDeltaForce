@@ -359,7 +359,7 @@ def copy_project_files(stage_dir: Path, version: str) -> None:
         if src.is_file():
             shutil.copy2(src, stage_dir / fname)
 
-    for dname in ("gui", "agent"):
+    for dname in ("gui", "agent", "cloud"):
         shutil.copytree(PROJECT_ROOT / dname, stage_dir / dname, ignore=ignore_py, dirs_exist_ok=True)
     shutil.copytree(PROJECT_ROOT / "resource", stage_dir / "resource", ignore=ignore_res, dirs_exist_ok=True)
 

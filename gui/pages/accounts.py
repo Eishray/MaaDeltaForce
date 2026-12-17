@@ -784,12 +784,12 @@ class AccountBatchRunner(QObject):
                     item = self._current_benches.get(dep)
                     if not isinstance(item, dict):
                         continue
-                    status = str(item.get("status") or "")
+                    bench_status = str(item.get("status") or "")
                     remaining = int(item.get("remaining") or 0)
                     benches_payload[dep] = {
-                        "status": status,
-                        "remaining": remaining if status == "crafting" else 0,
-                        "finish_ts": now_epoch + remaining if status == "crafting" and remaining > 0 else 0.0,
+                        "status": bench_status,
+                        "remaining": remaining if bench_status == "crafting" else 0,
+                        "finish_ts": now_epoch + remaining if bench_status == "crafting" and remaining > 0 else 0.0,
                         "note": str(item.get("note") or ""),
                         "item": str(item.get("item") or ""),
                     }
